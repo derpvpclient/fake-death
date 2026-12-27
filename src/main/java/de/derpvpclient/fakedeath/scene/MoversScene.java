@@ -85,7 +85,7 @@ public class MoversScene extends NpcScene {
 	protected void act(Minecraft minecraft, ClientLevel level, LocalPlayer player, int t) {
 		Vec3 carried = npc.position().add(towardPlayer(player).yRot(Mth.HALF_PI).scale(LONG / 2 + 0.2)).add(0.0, 0.8, 0.0);
 		if (t == 0) {
-			sound(level, carried, SoundEvents.WOOL_BREAK, SoundSource.NEUTRAL, 1.0F, 0.6F);
+			sound(level, carried, BlockSounds.WOOL_BREAK, SoundSource.NEUTRAL, 1.0F, 0.6F);
 			say(minecraft, Component.translatable("fakedeath.umzug.partner").withStyle(ChatFormatting.GOLD), Component.translatable("fakedeath.umzug.oops"));
 		}
 		if (t <= TIP) {
@@ -96,7 +96,7 @@ public class MoversScene extends NpcScene {
 		}
 		if (t == TIP) {
 			sound(level, player.position(), SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 1.2F, 0.6F);
-			sound(level, player.position(), SoundEvents.WOOL_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
+			sound(level, player.position(), BlockSounds.WOOL_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Looks.RED_WOOL), player.getEyePosition(), 30, 0.8, 0.2);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}

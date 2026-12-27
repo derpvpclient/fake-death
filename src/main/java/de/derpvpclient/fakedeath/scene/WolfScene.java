@@ -76,7 +76,7 @@ public class WolfScene extends Scene {
 
 	/** How far dusk has fallen: it gets darker while the pack comes, darkest lying on the ground. */
 	private float dusk() {
-		return Mth.clamp(now / (float) CIRCLE, 0.0F, 1.0F) * 0.7F + (now >= DOWN ? Math.min(0.3F, (now - DOWN) * 0.02F) : 0.0F);
+		return Math.clamp(now / (float) CIRCLE, 0.0F, 1.0F) * 0.7F + (now >= DOWN ? Math.min(0.3F, (now - DOWN) * 0.02F) : 0.0F);
 	}
 
 	@Override
@@ -129,7 +129,7 @@ public class WolfScene extends Scene {
 				// Waiting at the edge of the trees, pacing a little.
 				pos = starts.get(i).add(Math.sin(tick * 0.08 + i) * 0.4, 0.0, Math.cos(tick * 0.08 + i) * 0.4);
 			} else if (tick < CIRCLE) {
-				float t = Mth.clamp((tick - RUN - i * 2) / (float) (RUN_TICKS - PACK * 2), 0.0F, 1.0F);
+				float t = Math.clamp((tick - RUN - i * 2) / (float) (RUN_TICKS - PACK * 2), 0.0F, 1.0F);
 				pos = starts.get(i).lerp(ring(level, player, angle, isLeader ? 6.0 : 5.0), t);
 				if (tick % 4 == i % 4 && t > 0.0F && t < 1.0F) {
 					sound(level, pos, SoundEvents.WOLF_STEP.value(), SoundSource.HOSTILE, 1.0F, 1.2F);

@@ -100,7 +100,7 @@ public class LegionScene extends CastScene {
 			Scene.sound(level, eyes.add(look.scale(distance)), Band.DRUM, SoundSource.RECORDS, 1.4F, 0.9F);
 		}
 
-		float form = Mth.clamp((tick - TESTUDO) / (float) FORM, 0.0F, 1.0F);
+		float form = Math.clamp((tick - TESTUDO) / (float) FORM, 0.0F, 1.0F);
 		for (int i = 0; i < legion.size(); i++) {
 			RemotePlayer soldier = legion.get(i);
 			int file = i % FILES - 1;

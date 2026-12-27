@@ -127,7 +127,7 @@ public class WilhelmScene extends CastScene {
 			face(soldier, at.add(look.scale(-4.0)).add(0.0, 1.6, 0.0));
 			if (tick >= MARCH && (tick - MARCH) % BEAT == 0 && i % 2 == 0) {
 				Scene.sound(level, soldier.position(), SoundEvents.ARMOR_EQUIP_IRON.value(), SoundSource.NEUTRAL, 0.6F, 0.7F);
-				Scene.sound(level, soldier.position(), SoundEvents.STONE_STEP, SoundSource.NEUTRAL, 1.2F, 0.7F);
+				Scene.sound(level, soldier.position(), BlockSounds.STONE_STEP, SoundSource.NEUTRAL, 1.2F, 0.7F);
 			}
 		}
 		// Every pair of boots that reaches the player hurts; the last pair is the end.

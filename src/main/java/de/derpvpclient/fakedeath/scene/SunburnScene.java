@@ -7,7 +7,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 
 /** A bright, hot day: the screen turns red, smoke rises from the player, and the hearts melt away. */
 public class SunburnScene extends Scene {
@@ -39,7 +38,7 @@ public class SunburnScene extends Scene {
 
 	@Override
 	public void tick(Minecraft minecraft, ClientLevel level, LocalPlayer player, int tick) {
-		heat = Mth.clamp(tick / 2, 0, 80);
+		heat = Math.clamp(tick / 2, 0, 80);
 		if (tick == 0) {
 			// The sun comes down closer and closer, burning bright.
 			sky = player.getEyePosition().add(horizontalLook(player).scale(60.0)).add(0.0, 45.0, 0.0);

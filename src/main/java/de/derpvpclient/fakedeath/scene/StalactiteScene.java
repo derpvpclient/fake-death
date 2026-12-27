@@ -91,13 +91,13 @@ public class StalactiteScene extends Scene {
 			}
 
 			if (tick % 6 == 0) {
-				sound(level, tip, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 1.0F, 1.2F);
+				sound(level, tip, BlockSounds.STONE_HIT, SoundSource.BLOCKS, 1.0F, 1.2F);
 			}
 		}
 
 		if (tick == FALL) {
 			clearCracks(level);
-			sound(level, tip, SoundEvents.POINTED_DRIPSTONE_FALL, SoundSource.BLOCKS, 2.0F, 1.0F);
+			sound(level, tip, BlockSounds.POINTED_DRIPSTONE_FALL, SoundSource.BLOCKS, 2.0F, 1.0F);
 
 			if (column.isEmpty()) {
 				falling.add(fallingBlock(level, Blocks.POINTED_DRIPSTONE.defaultBlockState(), tip, Vec3.ZERO));

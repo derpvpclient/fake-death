@@ -103,7 +103,7 @@ public class NewtonScene extends CastScene {
 			Vec3 at = fall.to().add(0.0, 8.0 * (1.0F - t * t), 0.0);
 			place(fall.display(), at, new Vector3f(fall.size()), new Quaternionf().rotateY(tick * 0.3F));
 			if (t >= 1.0F) {
-				Scene.sound(level, at, SoundEvents.WOOD_HIT, SoundSource.NEUTRAL, 1.0F + fall.size() * 0.3F, 1.4F / (0.6F + fall.size()));
+				Scene.sound(level, at, BlockSounds.WOOD_HIT, SoundSource.NEUTRAL, 1.0F + fall.size() * 0.3F, 1.4F / (0.6F + fall.size()));
 				Scene.sound(level, at, Band.DRUM, SoundSource.RECORDS, 0.6F + fall.size() * 0.3F, 1.2F);
 				particles(level, new ItemParticleOption(ParticleTypes.ITEM, Items.APPLE), at, 8 + (int) (fall.size() * 8), 0.3 * fall.size(), 0.1);
 				if (fall.player()) {
@@ -138,7 +138,7 @@ public class NewtonScene extends CastScene {
 			if (tick == DEATH) {
 				Band.chord(level, eyes, Band.HARP, new int[] {62, 65, 69}, 1.0F);
 				Band.note(level, eyes, Band.BASS, 38, 1.2F);
-				Scene.sound(level, eyes, SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 2.0F, 0.4F);
+				Scene.sound(level, eyes, BlockSounds.WOOD_BREAK, SoundSource.NEUTRAL, 2.0F, 0.4F);
 				particles(level, new ItemParticleOption(ParticleTypes.ITEM, Items.APPLE), eyes, 40, 1.2, 0.3);
 				kill(level, player, SoundEvents.PLAYER_HURT);
 			}
@@ -158,7 +158,7 @@ public class NewtonScene extends CastScene {
 		Display.ItemDisplay apple = itemDisplay(level, new ItemStack(Items.APPLE), to.add(0.0, 8.0, 0.0));
 		Looks.farView(apple);
 		falling.add(new Fall(apple, to, tick, size, player));
-		Scene.sound(level, to.add(0.0, 3.0, 0.0), SoundEvents.AZALEA_LEAVES_STEP, SoundSource.NEUTRAL, 1.0F, 1.0F);
+		Scene.sound(level, to.add(0.0, 3.0, 0.0), BlockSounds.AZALEA_LEAVES_STEP, SoundSource.NEUTRAL, 1.0F, 1.0F);
 	}
 
 	private void setUp(ClientLevel level, LocalPlayer player) {

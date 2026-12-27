@@ -73,7 +73,7 @@ public class BeeNestScene extends Scene {
 			turnTowards(player, at, 0.4F);
 		}
 		if (tick == HIT) {
-			sound(level, player.position(), SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
+			sound(level, player.position(), BlockSounds.WOOD_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.BEE_NEST.defaultBlockState()), player.getEyePosition(), 25, 0.5, 0.2);
 			particles(level, ParticleTypes.FALLING_HONEY, player.getEyePosition(), 15, 0.5, 0.0);
 			hurt(level, player, SoundEvents.PLAYER_HURT, 0.3F);

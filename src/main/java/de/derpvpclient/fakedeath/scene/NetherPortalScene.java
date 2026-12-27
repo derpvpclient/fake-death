@@ -110,7 +110,7 @@ public class NetherPortalScene extends Scene {
 			lean = 0.2F * p;
 			turn = face * p * p;
 			if (tick == LOOSEN) {
-				sound(level, center, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.2F, 0.5F);
+				sound(level, center, BlockSounds.GLASS_BREAK, SoundSource.BLOCKS, 1.2F, 0.5F);
 				sound(level, center, SoundEvents.PORTAL_TRIGGER, SoundSource.BLOCKS, 1.0F, 1.4F);
 			}
 		} else if (tick >= FLY) {

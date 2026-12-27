@@ -61,7 +61,7 @@ public class CaveInScene extends Scene {
 
 		if (tick % 20 == 10 && tick < COLLAPSE) {
 			sound(level, head.add(0, 2, 0), SoundEvents.WARDEN_DIG, SoundSource.BLOCKS, 1.0F + tick / 60.0F, 0.6F + random.nextFloat() * 0.2F);
-			sound(level, head.add(0, 2, 0), SoundEvents.GRAVEL_FALL, SoundSource.BLOCKS, 1.0F, 0.7F);
+			sound(level, head.add(0, 2, 0), BlockSounds.GRAVEL_FALL, SoundSource.BLOCKS, 1.0F, 0.7F);
 		}
 
 		camera(player, tick);
@@ -79,7 +79,7 @@ public class CaveInScene extends Scene {
 		}
 
 		if (tick == BURIED) {
-			sound(level, head, SoundEvents.DEEPSLATE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
+			sound(level, head, BlockSounds.DEEPSLATE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
 			sound(level, head, SoundEvents.PLAYER_BIG_FALL, SoundSource.PLAYERS, 1.0F, 0.7F);
 			level.addDestroyBlockEffect(BlockPos.containing(head), rock);
 			// Buried: everything goes dark.
@@ -192,7 +192,7 @@ public class CaveInScene extends Scene {
 		}
 
 		if (tick % 6 == 0 && !ceiling.isEmpty()) {
-			sound(level, Vec3.atCenterOf(ceiling.get(random.nextInt(ceiling.size()))), SoundEvents.STONE_HIT, SoundSource.BLOCKS, 1.2F, 0.5F + random.nextFloat() * 0.3F);
+			sound(level, Vec3.atCenterOf(ceiling.get(random.nextInt(ceiling.size()))), BlockSounds.STONE_HIT, SoundSource.BLOCKS, 1.2F, 0.5F + random.nextFloat() * 0.3F);
 		}
 
 	}
@@ -206,9 +206,9 @@ public class CaveInScene extends Scene {
 		}
 
 		Vec3 above = player.getEyePosition().add(0, 2, 0);
-		sound(level, above, SoundEvents.DEEPSLATE_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
-		sound(level, above, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
-		sound(level, above, SoundEvents.GRAVEL_FALL, SoundSource.BLOCKS, 2.0F, 0.6F);
+		sound(level, above, BlockSounds.DEEPSLATE_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
+		sound(level, above, BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
+		sound(level, above, BlockSounds.GRAVEL_FALL, SoundSource.BLOCKS, 2.0F, 0.6F);
 		hurt(level, player, SoundEvents.PLAYER_HURT, 0.35F);
 	}
 
@@ -221,7 +221,7 @@ public class CaveInScene extends Scene {
 			fallingBlock(level, piece, spot, Vec3.ZERO);
 		}
 
-		sound(level, spot, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 1.0F, 0.7F + random.nextFloat() * 0.3F);
+		sound(level, spot, BlockSounds.GRAVEL_BREAK, SoundSource.BLOCKS, 1.0F, 0.7F + random.nextFloat() * 0.3F);
 		player.animateHurt(random.nextFloat() * 360.0F);
 	}
 

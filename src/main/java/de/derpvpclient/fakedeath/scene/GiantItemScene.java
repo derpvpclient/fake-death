@@ -151,7 +151,7 @@ public class GiantItemScene extends Scene {
 			roll = Mth.sin((tick - GROWN) * 0.45F) * (tick >= SLIP ? 14.0F : 6.0F);
 
 			if (tick == GROWN + 5 || tick == GROWN + 22 || tick == SLIP) {
-				sound(level, pos, SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, tick == SLIP ? 1.5F : 0.8F, 0.5F);
+				sound(level, pos, BlockSounds.ANVIL_PLACE, SoundSource.PLAYERS, tick == SLIP ? 1.5F : 0.8F, 0.5F);
 			}
 			if (tick % 3 == 0) {
 				particles(level, ParticleTypes.WHITE_ASH, pos.add(0.0, -scale * 0.4, 0.0), 6, scale * 0.3, 0.0);
@@ -195,7 +195,7 @@ public class GiantItemScene extends Scene {
 		while (free < 9 && level.getBlockState(head.above(free + 1)).getCollisionShape(level, head.above(free + 1)).isEmpty()) {
 			free++;
 		}
-		size = Mth.clamp(free * 0.85F, 2.5F, 7.0F);
+		size = Math.clamp(free * 0.85F, 2.5F, 7.0F);
 		hover = Math.max(1.6, Math.min(6.5, free - size * 0.45));
 	}
 
@@ -203,7 +203,7 @@ public class GiantItemScene extends Scene {
 		Vec3 feet = player.position();
 		sound(level, feet, SoundEvents.ANVIL_LAND, SoundSource.PLAYERS, 2.5F, 0.5F);
 		if (stack.getItem() instanceof BlockItem block) {
-			sound(level, feet, block.getBlock().defaultBlockState().getSoundType().getBreakSound(), SoundSource.PLAYERS, 2.5F, 0.6F);
+			sound(level, feet, BlockSounds.breaking(level, block.getBlock()), SoundSource.PLAYERS, 2.5F, 0.6F);
 		} else {
 			sound(level, feet, SoundEvents.ITEM_BREAK.value(), SoundSource.PLAYERS, 2.0F, 0.6F);
 		}

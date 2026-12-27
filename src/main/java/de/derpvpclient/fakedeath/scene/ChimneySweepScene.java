@@ -74,7 +74,7 @@ public class ChimneySweepScene extends NpcScene {
 	@Override
 	protected void act(Minecraft minecraft, ClientLevel level, LocalPlayer player, int t) {
 		if (t == 0) {
-			sound(level, roof, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 1.2F, 1.0F);
+			sound(level, roof, BlockSounds.GRAVEL_BREAK, SoundSource.BLOCKS, 1.2F, 1.0F);
 		}
 		if (t <= FALL) {
 			float p = t / (float) FALL;

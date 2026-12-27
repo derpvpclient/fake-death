@@ -124,10 +124,10 @@ public class FortuneTellerScene extends NpcScene {
 			place(vision, at, new Vector3f(0.3F), new Quaternionf().rotateY(t * 0.2F));
 		}
 		if (t == CRACK) {
-			sound(level, at, SoundEvents.GLASS_HIT, SoundSource.NEUTRAL, 1.5F, 0.6F);
+			sound(level, at, BlockSounds.GLASS_HIT, SoundSource.NEUTRAL, 1.5F, 0.6F);
 		}
 		if (t > CRACK && t < BURST && t % 4 == 0) {
-			sound(level, at, SoundEvents.AMETHYST_BLOCK_HIT, SoundSource.NEUTRAL, 1.0F, 0.5F + (t - CRACK) * 0.04F);
+			sound(level, at, BlockSounds.AMETHYST_BLOCK_HIT, SoundSource.NEUTRAL, 1.0F, 0.5F + (t - CRACK) * 0.04F);
 		}
 		if (t == BURST) {
 			// It bursts in her hands.
@@ -136,7 +136,7 @@ public class FortuneTellerScene extends NpcScene {
 			despawn(level, vision);
 			ball = null;
 			vision = null;
-			sound(level, at, SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 2.0F, 0.6F);
+			sound(level, at, BlockSounds.GLASS_BREAK, SoundSource.NEUTRAL, 2.0F, 0.6F);
 			particles(level, new net.minecraft.core.particles.BlockParticleOption(ParticleTypes.BLOCK, net.minecraft.world.level.block.Blocks.STAINED_GLASS.red().defaultBlockState()), at, 30, 0.4, 0.2);
 			speak(minecraft, level, "fakedeath.wahrsagerin.told");
 		}
@@ -144,7 +144,7 @@ public class FortuneTellerScene extends NpcScene {
 			// A whistling from above. She looks up, so does the player.
 			sky = player.getEyePosition().add(0.0, 18.0, 0.0);
 			anvil = blockDisplay(level, net.minecraft.world.level.block.Blocks.ANVIL.defaultBlockState(), sky, 4.0F);
-			sound(level, sky, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 1.5F, 0.5F);
+			sound(level, sky, BlockSounds.ANVIL_PLACE, SoundSource.BLOCKS, 1.5F, 0.5F);
 		}
 		if (t >= LOOK_UP) {
 			face(npc, player.getEyePosition().add(0.0, 6.0, 0.0));

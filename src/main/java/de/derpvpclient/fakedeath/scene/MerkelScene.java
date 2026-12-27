@@ -137,7 +137,7 @@ public class MerkelScene extends CastScene {
 		}
 		if (tick >= CREAK && tick < FALL && (tick - CREAK) % 7 == 0) {
 			// The front creaks and dust trickles down.
-			sound(level, top, SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 1.5F, 0.5F);
+			sound(level, top, BlockSounds.WOOD_BREAK, SoundSource.BLOCKS, 1.5F, 0.5F);
 			sound(level, top, SoundEvents.ANVIL_USE, SoundSource.BLOCKS, 0.5F, 0.4F);
 			particles(level, new BlockParticleOption(ParticleTypes.FALLING_DUST, Blocks.GRAVEL.defaultBlockState()), top.add(look.scale(-0.6)), 12, 2.0, 0.0);
 		}
@@ -152,7 +152,7 @@ public class MerkelScene extends CastScene {
 				sound(level, top, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.BLOCKS, 2.0F, 0.5F);
 			}
 			if (tick % 4 == 0) {
-				sound(level, top, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.5F, 0.6F);
+				sound(level, top, BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 1.5F, 0.6F);
 			}
 		}
 		if (tick >= FALL && tick <= HIT) {
@@ -178,7 +178,7 @@ public class MerkelScene extends CastScene {
 		}
 		if (tick == HIT) {
 			sound(level, eyes, Looks.EXPLODE, SoundSource.BLOCKS, 2.0F, 0.6F);
-			sound(level, eyes, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
+			sound(level, eyes, BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Looks.WHITE_CONCRETE), eyes, 50, 1.2, 0.3);
 			particles(level, ParticleTypes.CLOUD, eyes, 30, 2.0, 0.1);
 			cameraShake(0.5F);

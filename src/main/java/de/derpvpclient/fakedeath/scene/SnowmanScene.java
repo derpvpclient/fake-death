@@ -76,7 +76,7 @@ public class SnowmanScene extends Scene {
 			near = groundSpot(level, player, 1.7, 0.0);
 			golem = spawn(level, EntityTypes.SNOW_GOLEM, from);
 			golem.noPhysics = true;
-			sound(level, player.position(), SoundEvents.POWDER_SNOW_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
+			sound(level, player.position(), BlockSounds.POWDER_SNOW_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
 		}
 
 		// Sinking: chest deep at first, and after the pumpkin all the way.
@@ -87,7 +87,7 @@ public class SnowmanScene extends Scene {
 			particles(level, ParticleTypes.SNOWFLAKE, player.position().add(0.0, 0.9, 0.0), 4, 0.5, 0.02);
 		}
 		if (tick < STUCK && tick % 6 == 0) {
-			sound(level, player.position(), SoundEvents.POWDER_SNOW_STEP, SoundSource.BLOCKS, 1.5F, 0.8F);
+			sound(level, player.position(), BlockSounds.POWDER_SNOW_STEP, SoundSource.BLOCKS, 1.5F, 0.8F);
 		}
 
 		Vec3 at;
@@ -96,8 +96,8 @@ public class SnowmanScene extends Scene {
 			Vec3 flat = from.lerp(near, p * p * (3.0F - 2.0F * p));
 			at = new Vec3(flat.x, floor(level, flat.x, flat.z, player.getY()), flat.z);
 			if (tick % 8 == 0) {
-				sound(level, at, SoundEvents.SNOW_STEP, SoundSource.NEUTRAL, 1.2F, 1.0F);
-				particles(level, ParticleTypes.ITEM_SNOWBALL, at, 3, 0.2, 0.02);
+				sound(level, at, BlockSounds.SNOW_STEP, SoundSource.NEUTRAL, 1.2F, 1.0F);
+				particles(level, new net.minecraft.core.particles.ItemParticleOption(ParticleTypes.ITEM, net.minecraft.world.item.Items.SNOWBALL), at, 3, 0.2, 0.02);
 			}
 		} else {
 			at = new Vec3(near.x, floor(level, near.x, near.z, player.getY()), near.z);
@@ -140,7 +140,7 @@ public class SnowmanScene extends Scene {
 			hat = player.getItemBySlot(EquipmentSlot.HEAD).copy();
 			player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.CARVED_PUMPKIN));
 			wearing = true;
-			sound(level, head, SoundEvents.WOOD_PLACE, SoundSource.PLAYERS, 1.5F, 0.6F);
+			sound(level, head, BlockSounds.WOOD_PLACE, SoundSource.PLAYERS, 1.5F, 0.6F);
 			sound(level, at, SoundEvents.SNOW_GOLEM_AMBIENT, SoundSource.NEUTRAL, 1.5F, 1.3F);
 			hurt(level, player, SoundEvents.PLAYER_HURT_FREEZE, 0.3F);
 		}
@@ -148,12 +148,12 @@ public class SnowmanScene extends Scene {
 		if (tick > PUT_ON && tick < UNDER && (tick - PUT_ON) % 13 == 0) {
 			// A pat on the pumpkin, and down it goes a little more.
 			Looks.swing(golem);
-			sound(level, head, SoundEvents.SNOW_PLACE, SoundSource.NEUTRAL, 1.5F, 0.7F);
+			sound(level, head, BlockSounds.SNOW_PLACE, SoundSource.NEUTRAL, 1.5F, 0.7F);
 			hurt(level, player, SoundEvents.PLAYER_HURT_FREEZE, 0.2F);
 		}
 
 		if (tick == UNDER) {
-			sound(level, head, SoundEvents.POWDER_SNOW_PLACE, SoundSource.BLOCKS, 2.0F, 0.6F);
+			sound(level, head, BlockSounds.POWDER_SNOW_PLACE, SoundSource.BLOCKS, 2.0F, 0.6F);
 			particles(level, ParticleTypes.SNOWFLAKE, player.position().add(0.0, 0.4, 0.0), 40, 0.5, 0.05);
 			kill(level, player, SoundEvents.PLAYER_HURT_FREEZE);
 		}

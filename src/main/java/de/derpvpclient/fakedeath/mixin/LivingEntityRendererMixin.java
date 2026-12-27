@@ -30,7 +30,7 @@ public class LivingEntityRendererMixin {
 		state.y += shift.y;
 		state.z += shift.z;
 		state.bodyRot += CameraDirector.yawOffset();
-		state.xRot = Mth.clamp(state.xRot + CameraDirector.pitchOffset(), -90.0F, 90.0F);
+		state.xRot = Math.clamp(state.xRot + CameraDirector.pitchOffset(), -90.0F, 90.0F);
 
 		Scene scene = FakeDeath.currentScene();
 		Vec3 faces = scene != null ? scene.bodyFaces() : null;

@@ -216,7 +216,7 @@ public class StalinScene extends CastScene {
 			Vec3 paper = desk.add(horizontalLook(player).scale(0.3)).add(0.0, 0.95, 0.0);
 			place(pencil, paper, new Vector3f(0.5F), new Quaternionf().rotateX(Mth.HALF_PI).rotateZ(tick * 0.02F));
 			if (tick > PENCIL + 5 && tick < ERASE && tick % 4 == 0) {
-				sound(level, paper, SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 1.6F);
+				sound(level, paper, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.NEUTRAL, 1.0F, 1.6F);
 				particles(level, new net.minecraft.core.particles.DustParticleOptions(0xD01010, 0.6F), paper, 2, 0.15, 0.0);
 			}
 		}
@@ -226,7 +226,7 @@ public class StalinScene extends CastScene {
 			grey = p * 0.95F;
 			gone = p > 0.4F;
 			if (tick % 10 == 0) {
-				sound(level, eyes, SoundEvents.BOOK_PAGE_TURN, SoundSource.MASTER, 1.0F, 0.5F);
+				sound(level, eyes, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.MASTER, 1.0F, 0.5F);
 			}
 		}
 		Vec3 watch = tick < ARRIVE ? stalin.getEyePosition() : stalin.getEyePosition().add(horizontalLook(player).yRot(Mth.HALF_PI).scale(Math.sin((tick - ARRIVE) * 0.02) * 1.6));

@@ -108,12 +108,12 @@ public class FireScene extends Scene {
 		if (tick == RING) {
 			// Whoosh: the whole ground around the player at once, a moment later the next ring.
 			ring(level, player, 1);
-			sound(level, player.position(), SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 1.5F, 0.7F);
+			sound(level, player.position(), SoundEvents.BLAZE_SHOOT.value(), SoundSource.BLOCKS, 1.5F, 0.7F);
 			sound(level, player.position(), SoundEvents.FIRECHARGE_USE, SoundSource.BLOCKS, 1.5F, 0.6F);
 		}
 		if (tick == RING_WIDE) {
 			ring(level, player, 2);
-			sound(level, player.position(), SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 1.2F, 0.9F);
+			sound(level, player.position(), SoundEvents.BLAZE_SHOOT.value(), SoundSource.BLOCKS, 1.2F, 0.9F);
 		}
 		if (tick >= RING && tick < POOL && tick % 15 == 0) {
 			sound(level, player.position(), SoundEvents.FIRE_AMBIENT, SoundSource.BLOCKS, 1.5F, 0.8F + random.nextFloat() * 0.3F);

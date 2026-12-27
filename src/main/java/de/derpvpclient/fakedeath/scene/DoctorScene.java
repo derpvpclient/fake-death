@@ -87,7 +87,7 @@ public class DoctorScene extends NpcScene {
 		}
 		if (t == HIT) {
 			sound(level, player.position(), SoundEvents.PLAYER_ATTACK_STRONG, SoundSource.PLAYERS, 1.5F, 1.4F);
-			sound(level, player.position(), SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 0.6F, 1.6F);
+			sound(level, player.position(), BlockSounds.GLASS_BREAK, SoundSource.NEUTRAL, 0.6F, 1.6F);
 			particles(level, ParticleTypes.CRIT, player.getEyePosition(), 30, 0.5, 0.2);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}

@@ -76,7 +76,7 @@ public class CactusScene extends Scene {
 			// The sand trembles all around.
 			cameraShake(0.04F);
 			if (tick % 5 == 0) {
-				sound(level, center, SoundEvents.SAND_STEP, SoundSource.BLOCKS, 1.0F, 0.6F);
+				sound(level, center, BlockSounds.SAND_STEP, SoundSource.BLOCKS, 1.0F, 0.6F);
 				particles(level, new BlockParticleOption(ParticleTypes.BLOCK, ground), center.add(0.0, 0.05, 0.0), 10, START, 0.05);
 			}
 		}
@@ -92,11 +92,11 @@ public class CactusScene extends Scene {
 			// Slow at first, then faster and faster.
 			radius = START + (END - START) * p * p;
 			if (tick % 6 == 0) {
-				sound(level, center, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 1.2F, 0.5F + p * 0.4F);
+				sound(level, center, BlockSounds.SAND_BREAK, SoundSource.BLOCKS, 1.2F, 0.5F + p * 0.4F);
 			}
 			while (stung < STINGS.length && radius <= STINGS[stung]) {
 				stung++;
-				sound(level, center, SoundEvents.SWEET_BERRY_BUSH_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
+				sound(level, center, BlockSounds.SWEET_BERRY_BUSH_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
 				hurt(level, player, SoundEvents.PLAYER_HURT, 0.25F);
 				cameraShake(0.2F);
 			}
@@ -114,7 +114,7 @@ public class CactusScene extends Scene {
 		}
 
 		if (tick == CLOSE + CLOSE_TICKS) {
-			sound(level, center, SoundEvents.SWEET_BERRY_BUSH_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
+			sound(level, center, BlockSounds.SWEET_BERRY_BUSH_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
 			sound(level, center, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.8F, 1.6F);
 			particles(level, ParticleTypes.CRIT, player.getEyePosition(), 20, 0.4, 0.3);
 			kill(level, player, SoundEvents.PLAYER_HURT);
@@ -132,7 +132,7 @@ public class CactusScene extends Scene {
 		columns.add(new Column(blocks, angle, tick));
 		Vec3 at = center.add(Mth.cos(angle) * START, 0.0, Mth.sin(angle) * START);
 		particles(level, new BlockParticleOption(ParticleTypes.BLOCK, ground), at.add(0.0, 0.1, 0.0), 16, 0.4, 0.2);
-		sound(level, at, SoundEvents.SAND_BREAK, SoundSource.BLOCKS, 1.2F, 0.7F + random.nextFloat() * 0.3F);
+		sound(level, at, BlockSounds.SAND_BREAK, SoundSource.BLOCKS, 1.2F, 0.7F + random.nextFloat() * 0.3F);
 	}
 
 	private void move(ClientLevel level, Column column, int tick, double radius) {
@@ -142,7 +142,7 @@ public class CactusScene extends Scene {
 		// Once the ring is a closed wall the cacti would only push into each other and into the eyes: they gather into
 		// four instead, in front, behind and to the sides, and those close in on the player.
 		float side = facing + Math.round((column.angle() - facing) / Mth.HALF_PI) * Mth.HALF_PI;
-		float gather = (float) Mth.clamp((CLOSED - radius) / (CLOSED - END), 0.0, 1.0);
+		float gather = (float) Math.clamp((CLOSED - radius) / (CLOSED - END), 0.0, 1.0);
 		float angle = Mth.lerp(gather * gather * (3.0F - 2.0F * gather), column.angle(), side);
 		double x = center.x + Mth.cos(angle) * radius;
 		double z = center.z + Mth.sin(angle) * radius;
@@ -154,7 +154,7 @@ public class CactusScene extends Scene {
 			// The column comes out of the ground block by block; below the floor it is hidden.
 			double y = floor - height + up * height + i;
 			Display.BlockDisplay block = column.blocks().get(i);
-			float shown = (float) Mth.clamp(y + 1.0 - floor, 0.0, 1.0);
+			float shown = (float) Math.clamp(y + 1.0 - floor, 0.0, 1.0);
 			block.setPos(x, floor, z);
 			transform(block, new Transformation(new Vector3f(-0.5F, (float) (y - floor + 1.0 - shown), -0.5F).rotate(turn), turn,
 				new Vector3f(1.0F, shown, 1.0F), new Quaternionf()));

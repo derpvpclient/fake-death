@@ -112,7 +112,7 @@ public class CleopatraScene extends CastScene {
 				place(fig, at, new Vector3f(0.22F), new Quaternionf().rotateY(i * 1.3F).rotateX(Mth.HALF_PI));
 				figs.add(fig);
 			}
-			Scene.sound(level, basketAt, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 0.9F);
+			Scene.sound(level, basketAt, BlockSounds.WOOD_PLACE, SoundSource.BLOCKS, 1.0F, 0.9F);
 		}
 		if (tick == FIG) {
 			pose(cleopatra, Skins.Pose.POINT);
@@ -124,7 +124,7 @@ public class CleopatraScene extends CastScene {
 		if (tick >= RUSTLE && tick < RISE && tick % 4 == 0) {
 			// Something moves under the figs.
 			particles(level, ParticleTypes.CRIT, basketAt.add(0.0, 0.5, 0.0), 2, 0.15, 0.02);
-			Scene.sound(level, basketAt, SoundEvents.AZALEA_LEAVES_STEP, SoundSource.NEUTRAL, 0.8F, 1.4F);
+			Scene.sound(level, basketAt, BlockSounds.AZALEA_LEAVES_STEP, SoundSource.NEUTRAL, 0.8F, 1.4F);
 			for (Display.ItemDisplay fig : figs) {
 				fig.setPos(fig.getX() + (random.nextDouble() - 0.5) * 0.03, fig.getY(), fig.getZ() + (random.nextDouble() - 0.5) * 0.03);
 			}
@@ -180,7 +180,7 @@ public class CleopatraScene extends CastScene {
 
 	/** The cobra rising out of the basket, swaying, the hood spread, and then the strike at the face. */
 	private void moveSnake(int tick, Vec3 eyes) {
-		float rise = Mth.clamp((tick - RISE) / (float) RISE_TICKS, 0.0F, 1.0F);
+		float rise = Math.clamp((tick - RISE) / (float) RISE_TICKS, 0.0F, 1.0F);
 		double sway = Math.sin(tick * 0.12) * 0.12 * rise;
 		Vec3 side = look.yRot(Mth.HALF_PI);
 		float strike = tick >= STRIKE ? Math.min(1.0F, (tick - STRIKE) / 4.0F) : 0.0F;

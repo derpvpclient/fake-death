@@ -98,7 +98,7 @@ public class WaiterScene extends NpcScene {
 			Vec3 at = from.add(toward.scale(2.0 * t / TRIP));
 			walk(npc, new Vec3(at.x, floor(level, at.x, at.z, player.getY()), at.z));
 			if (t % 4 == 0) {
-				sound(level, at, SoundEvents.WOOD_STEP, SoundSource.NEUTRAL, 0.8F, 1.3F);
+				sound(level, at, BlockSounds.WOOD_STEP, SoundSource.NEUTRAL, 0.8F, 1.3F);
 			}
 		}
 		Vec3 tray = npc.getEyePosition().add(toward.scale(0.6)).add(0.0, -0.1, 0.0);
@@ -128,8 +128,8 @@ public class WaiterScene extends NpcScene {
 			despawn(level, cake);
 			cake = null;
 			cream = 0;
-			sound(level, player.position(), SoundEvents.HONEY_BLOCK_FALL, SoundSource.NEUTRAL, 2.0F, 0.8F);
-			sound(level, player.position(), SoundEvents.SLIME_BLOCK_FALL, SoundSource.NEUTRAL, 2.0F, 0.6F);
+			sound(level, player.position(), BlockSounds.HONEY_BLOCK_FALL, SoundSource.NEUTRAL, 2.0F, 0.8F);
+			sound(level, player.position(), BlockSounds.SLIME_BLOCK_FALL, SoundSource.NEUTRAL, 2.0F, 0.6F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CAKE.defaultBlockState()), player.getEyePosition(), 40, 0.5, 0.3);
 			hurt(level, player, SoundEvents.PLAYER_HURT, 0.3F);
 			moveCamera(toward.scale(0.25));

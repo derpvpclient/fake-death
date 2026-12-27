@@ -114,7 +114,7 @@ public class JobsScene extends CastScene {
 			}
 		}
 		if (tick == DEATH) {
-			Scene.sound(level, eyes, SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 2.0F, 0.6F);
+			Scene.sound(level, eyes, BlockSounds.GLASS_BREAK, SoundSource.NEUTRAL, 2.0F, 0.6F);
 			Scene.sound(level, eyes, SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 1.5F, 0.8F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), eyes, 40, 1.0, 0.3);
 			kill(level, player, SoundEvents.PLAYER_HURT);

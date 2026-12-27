@@ -6,7 +6,11 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.suggestion.Suggestions;
+import com.mojang.brigadier.suggestion.SuggestionsBuilder;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.CompletableFuture;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
@@ -14,7 +18,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.event.client.player.ClientPlayerBlockBreakEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -58,7 +61,7 @@ public class FakeDeathClient implements ClientModInitializer {
 				})
 				// Greedy, because a single word may not contain umlauts like in "höhle".
 				.then(argument(scene, StringArgumentType.greedyString())
-					.suggests((context, builder) -> SharedSuggestionProvider.suggest(sceneNames(), builder))
+					.suggests((context, builder) -> suggestScenes(builder))
 					.executes(context -> {
 						String name = StringArgumentType.getString(context, scene);
 
@@ -94,6 +97,12 @@ public class FakeDeathClient implements ClientModInitializer {
 
 	private static List<String> sceneNames() {
 		return isGerman() ? Situations.GERMAN_NAMES : Situations.ENGLISH_NAMES;
+	}
+
+	private static CompletableFuture<Suggestions> suggestScenes(SuggestionsBuilder builder) {
+		String typed = builder.getRemainingLowerCase();
+		sceneNames().stream().filter(name -> name.toLowerCase(Locale.ROOT).startsWith(typed)).forEach(builder::suggest);
+		return builder.buildFuture();
 	}
 
 	/** Texts come from the lang files: German for a German game, English for every other language. */

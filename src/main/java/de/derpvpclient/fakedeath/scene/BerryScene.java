@@ -142,7 +142,7 @@ public class BerryScene extends Scene {
 		moveCamera(offset);
 
 		if (tick == FALL_END) {
-			sound(level, Vec3.atCenterOf(bed), SoundEvents.SWEET_BERRY_BUSH_BREAK, SoundSource.BLOCKS, 1.2F, 0.7F);
+			sound(level, Vec3.atCenterOf(bed), BlockSounds.SWEET_BERRY_BUSH_BREAK, SoundSource.BLOCKS, 1.2F, 0.7F);
 			sound(level, Vec3.atCenterOf(bed), SoundEvents.PLAYER_SMALL_FALL, SoundSource.PLAYERS, 1.0F, 0.9F);
 			particles(level, leaves(), Vec3.atCenterOf(bed), 30, 0.6, 0.15);
 			sting(level, player, tick, 0.22F, false);
@@ -365,7 +365,7 @@ public class BerryScene extends Scene {
 		view = view.lengthSqr() < 1.0E-4 ? horizontalLook(player) : view.normalize();
 		Vec3 at = tick < FALL_START ? Vec3.atCenterOf(picks[1]) : camera.add(view.scale(1.1));
 		particles(level, leaves(), at, 12, 0.35, 0.1);
-		sound(level, camera, SoundEvents.SWEET_BERRY_BUSH_PLACE, SoundSource.BLOCKS, 0.8F, 0.6F + random.nextFloat() * 0.3F);
+		sound(level, camera, BlockSounds.SWEET_BERRY_BUSH_PLACE, SoundSource.BLOCKS, 0.8F, 0.6F + random.nextFloat() * 0.3F);
 		hit(level, player, SoundEvents.PLAYER_HURT_SWEET_BERRY_BUSH, share, last);
 	}
 

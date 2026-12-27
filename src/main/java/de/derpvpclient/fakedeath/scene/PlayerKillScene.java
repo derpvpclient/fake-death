@@ -103,7 +103,7 @@ public class PlayerKillScene extends Scene {
 			Vec3 at = runFrom.lerp(runTo, tick / (double) RUN);
 			walk(stranger, new Vec3(at.x, floor(level, at.x, at.z, player.getY()), at.z));
 			if (tick % 4 == 0) {
-				sound(level, at, SoundEvents.GRASS_STEP, SoundSource.PLAYERS, 1.0F, 1.1F);
+				sound(level, at, BlockSounds.GRASS_STEP, SoundSource.PLAYERS, 1.0F, 1.1F);
 			}
 		}
 		if (tick == RUN) {

@@ -83,7 +83,7 @@ public class EnchantingTableScene extends Scene {
 
 			int every = tick < 20 ? 5 : tick < 40 ? 3 : 2;
 			if (tick % every == 0) {
-				sound(level, top, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.4F, 0.8F + tick / (float) CURSE * 0.9F);
+				sound(level, top, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.BLOCKS, 1.4F, 0.8F + tick / (float) CURSE * 0.9F);
 			}
 			particles(level, ParticleTypes.ENCHANT, top.add(0.0, 0.7, 0.0), 2 + tick / 6, 0.5, 1.0);
 			if (tick > 30 && tick % 4 == 0) {
@@ -139,7 +139,7 @@ public class EnchantingTableScene extends Scene {
 				particles(level, ParticleTypes.POOF, player.position().add(0.0, 0.9, 0.0), 3, 0.4, 0.02);
 			}
 			if (tick == FADE + 14 || tick == FADE + 27) {
-				sound(level, head, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 1.5F, 0.5F);
+				sound(level, head, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.BLOCKS, 1.5F, 0.5F);
 				hurt(level, player, SoundEvents.PLAYER_HURT, 0.2F);
 			}
 		}

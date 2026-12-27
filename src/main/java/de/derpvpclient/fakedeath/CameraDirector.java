@@ -123,7 +123,7 @@ public final class CameraDirector {
 		float viewPitch = player.getXRot() + pitch;
 
 		yaw += Mth.wrapDegrees(targetYaw - viewYaw) * speed;
-		pitch = Mth.clamp(viewPitch + (targetPitch - viewPitch) * speed, -90.0F, 90.0F) - player.getXRot();
+		pitch = Math.clamp(viewPitch + (targetPitch - viewPitch) * speed, -90.0F, 90.0F) - player.getXRot();
 	}
 
 	public static void setPartialTick(float partialTick) {

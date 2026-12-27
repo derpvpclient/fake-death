@@ -148,7 +148,7 @@ public class ArmadilloScene extends Scene {
 
 		if (tick == HIT_1) {
 			sound(level, feet, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.NEUTRAL, 2.0F, 0.7F);
-			sound(level, feet, SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 2.0F, 1.4F);
+			sound(level, feet, BlockSounds.WOOD_BREAK, SoundSource.NEUTRAL, 2.0F, 1.4F);
 			particles(level, ParticleTypes.CRIT, feet.add(0.0, 0.5, 0.0), 20, 0.4, 0.4);
 			hurt(level, player, SoundEvents.PLAYER_HURT, 0.6F);
 		}
@@ -166,7 +166,7 @@ public class ArmadilloScene extends Scene {
 
 		if (tick == HIT_2) {
 			sound(level, feet, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.NEUTRAL, 2.0F, 0.6F);
-			sound(level, feet, SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 2.0F, 1.2F);
+			sound(level, feet, BlockSounds.WOOD_BREAK, SoundSource.NEUTRAL, 2.0F, 1.2F);
 			particles(level, ParticleTypes.CRIT, player.getEyePosition().add(0.0, -1.2, 0.0), 25, 0.4, 0.4);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}

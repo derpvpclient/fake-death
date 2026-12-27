@@ -7,7 +7,6 @@ import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.state.level.CameraEntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -68,6 +67,6 @@ public abstract class CameraMixin {
 
 	@ModifyExpressionValue(method = "alignWithEntity", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;getViewXRot(F)F"))
 	private float fakedeath$scenePitch(float pitch) {
-		return Mth.clamp(pitch + CameraDirector.pitchOffset(), -90.0F, 90.0F);
+		return Math.clamp(pitch + CameraDirector.pitchOffset(), -90.0F, 90.0F);
 	}
 }

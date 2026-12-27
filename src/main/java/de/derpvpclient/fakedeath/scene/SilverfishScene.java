@@ -105,7 +105,7 @@ public class SilverfishScene extends Scene {
 
 		if (tick == COLLAPSE - 20) {
 			// The floor under the feet starts to crack, it is hollow.
-			sound(level, player.position(), SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.2F, 0.6F);
+			sound(level, player.position(), BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 1.2F, 0.6F);
 		}
 		if (tick >= COLLAPSE - 20 && tick < COLLAPSE) {
 			level.destroyBlockProgress(CRACK_ID - 100, player.blockPosition().below(), (tick - COLLAPSE + 20) / 2);
@@ -157,8 +157,8 @@ public class SilverfishScene extends Scene {
 				}
 			}
 		}
-		sound(level, player.position(), SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
-		sound(level, player.position(), SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
+		sound(level, player.position(), BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
+		sound(level, player.position(), BlockSounds.GRAVEL_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
 		// The nest down there: a whole swarm waiting at the bottom.
 		Vec3 bottom = Vec3.atBottomCenterOf(below.below(DEPTH));
 		for (int i = 0; i < NEST; i++) {

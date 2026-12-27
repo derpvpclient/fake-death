@@ -119,7 +119,7 @@ public class FurnaceScene extends Scene {
 			tilt = Mth.sin(p * Mth.TWO_PI) * 0.15F;
 			if (hopping % HOP == HOP - 1) {
 				sound(level, at, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.6F, 0.6F);
-				sound(level, at, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.0F, 0.6F);
+				sound(level, at, BlockSounds.STONE_PLACE, SoundSource.BLOCKS, 1.0F, 0.6F);
 				particles(level, ParticleTypes.LARGE_SMOKE, at.add(0.0, 0.2, 0.0), 6, 0.4, 0.05);
 				cameraShake(0.15F);
 			}
@@ -130,7 +130,7 @@ public class FurnaceScene extends Scene {
 			tilt = -0.25F * p;
 			lift = 0.1F * p;
 			if (tick == AIM) {
-				sound(level, at, SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 0.6F, 0.5F);
+				sound(level, at, SoundEvents.BLAZE_SHOOT.value(), SoundSource.BLOCKS, 0.6F, 0.5F);
 			}
 		}
 		if (tick >= SPIT && tick < SPIT + 4) {
@@ -166,7 +166,7 @@ public class FurnaceScene extends Scene {
 			fireball = itemDisplay(level, new ItemStack(Items.FIRE_CHARGE), mouth);
 			((de.derpvpclient.fakedeath.mixin.DisplayAccessor) fireball).fakedeath$setBillboard(Display.BillboardConstraints.CENTER);
 			sound(level, mouth, SoundEvents.GHAST_SHOOT, SoundSource.BLOCKS, 1.5F, 0.7F);
-			sound(level, mouth, SoundEvents.BLAZE_SHOOT, SoundSource.BLOCKS, 1.5F, 0.8F);
+			sound(level, mouth, SoundEvents.BLAZE_SHOOT.value(), SoundSource.BLOCKS, 1.5F, 0.8F);
 		}
 		if (fireball != null && tick > SPIT && tick <= HIT) {
 			float p = (tick - SPIT) / (float) FLIGHT;

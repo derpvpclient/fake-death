@@ -176,7 +176,7 @@ public class TrumpWallScene extends CastScene {
 			speak(level, trump, "fakedeath.trumpmauer.beautiful", US, 60);
 		}
 		if (tick == death) {
-			sound(level, player.position(), SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.5F, 0.5F);
+			sound(level, player.position(), BlockSounds.STONE_PLACE, SoundSource.BLOCKS, 1.5F, 0.5F);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}
 	}
@@ -184,7 +184,7 @@ public class TrumpWallScene extends CastScene {
 	private void lay(ClientLevel level, BlockPos brick) {
 		BlockState state = Blocks.BRICKS.defaultBlockState();
 		if (placeBlock(level, brick, state)) {
-			sound(level, Vec3.atCenterOf(brick), SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F + random.nextFloat() * 0.3F);
+			sound(level, Vec3.atCenterOf(brick), BlockSounds.STONE_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F + random.nextFloat() * 0.3F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, state), Vec3.atCenterOf(brick), 5, 0.4, 0.05);
 		}
 	}

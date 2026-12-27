@@ -123,7 +123,7 @@ public class TrumpRocketScene extends CastScene {
 		if (tick == KIM_LAUNCH) {
 			rockets.add(buildMissile(level, kimPad, kimApex, KIM_LAUNCH, IMPACT - KIM_LAUNCH, Blocks.CONCRETE.green().defaultBlockState()));
 			sound(level, kimPad, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.HOSTILE, 4.0F, 0.45F);
-			sound(level, kimPad, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 4.0F, 0.55F);
+			sound(level, kimPad, SoundEvents.BLAZE_SHOOT.value(), SoundSource.HOSTILE, 4.0F, 0.55F);
 		}
 		if (tick == L2) {
 			speak(level, staff.getFirst(), "fakedeath.trumprakete.l2", STAFF, 35);
@@ -141,7 +141,7 @@ public class TrumpRocketScene extends CastScene {
 		if (tick == LAUNCH) {
 			rockets.add(buildMissile(level, pad, apex, LAUNCH, FLIGHT, Looks.WHITE_CONCRETE));
 			sound(level, pad, SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.HOSTILE, 4.0F, 0.4F);
-			sound(level, pad, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 4.0F, 0.5F);
+			sound(level, pad, SoundEvents.BLAZE_SHOOT.value(), SoundSource.HOSTILE, 4.0F, 0.5F);
 			sound(level, eyes, SoundEvents.RAID_HORN.value(), SoundSource.HOSTILE, 1.5F, 0.8F);
 			speak(level, staff.get(1), "fakedeath.trumprakete.cover", STAFF, 40);
 		}

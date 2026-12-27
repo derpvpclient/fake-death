@@ -84,7 +84,7 @@ public class ThornScene extends Scene {
 		for (int r = 0; r < RINGS.length; r++) {
 			if (tick == SHRINK + 5 + r * RING_EVERY) {
 				ring(level, feet, RINGS[r]);
-				sound(level, player.position(), SoundEvents.SWEET_BERRY_BUSH_PLACE, SoundSource.BLOCKS, 1.5F, 0.6F);
+				sound(level, player.position(), BlockSounds.SWEET_BERRY_BUSH_PLACE, SoundSource.BLOCKS, 1.5F, 0.6F);
 			}
 		}
 		// Every bush keeps growing until it is full of thorns.
@@ -104,7 +104,7 @@ public class ThornScene extends Scene {
 			float angle = i * Mth.TWO_PI / GIANTS + 0.3F;
 			Display.BlockDisplay bush = blockDisplay(level, Blocks.SWEET_BERRY_BUSH.defaultBlockState().setValue(SweetBerryBushBlock.AGE, 3), player.position(), 12.0F);
 			giants.add(new Giant(bush, angle, tick));
-			sound(level, player.position(), SoundEvents.SWEET_BERRY_BUSH_PLACE, SoundSource.BLOCKS, 2.0F, 0.4F);
+			sound(level, player.position(), BlockSounds.SWEET_BERRY_BUSH_PLACE, SoundSource.BLOCKS, 2.0F, 0.4F);
 		}
 		float closing = tick < STINGS[0] ? 0.0F : Math.min(1.0F, (tick - STINGS[0]) / (float) (DEATH - STINGS[0]));
 		for (Giant giant : giants) {
@@ -134,7 +134,7 @@ public class ThornScene extends Scene {
 			}
 		}
 		if (tick == DEATH) {
-			sound(level, player.position(), SoundEvents.SWEET_BERRY_BUSH_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
+			sound(level, player.position(), BlockSounds.SWEET_BERRY_BUSH_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
 			kill(level, player, SoundEvents.PLAYER_HURT_SWEET_BERRY_BUSH);
 		}
 	}

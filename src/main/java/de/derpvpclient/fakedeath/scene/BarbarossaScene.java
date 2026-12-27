@@ -178,7 +178,7 @@ public class BarbarossaScene extends CastScene {
 			at = tableAt.lerp(eyes.add(0.0, -0.6, 0.0), t * t).add(0.0, Math.sin(t * Math.PI) * 1.2, 0.0);
 			turn.rotateX(-t * 1.8F);
 			if (tick == RISE) {
-				Scene.sound(level, tableAt, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
+				Scene.sound(level, tableAt, BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
 				Scene.sound(level, tableAt, SoundEvents.RAVAGER_ROAR, SoundSource.HOSTILE, 1.0F, 0.6F);
 				particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()), tableAt.add(0.0, 0.3, 0.0), 30, 0.8, 0.2);
 				pose(barbarossa, Skins.Pose.CHEER);
@@ -187,7 +187,7 @@ public class BarbarossaScene extends CastScene {
 		place(table.get(0), at.add(0.0, 0.85, 0.0), new Vector3f(1.6F, 0.2F, 1.0F), turn);
 		place(table.get(1), at.add(0.0, 0.4, 0.0), new Vector3f(0.5F, 0.8F, 0.5F), turn);
 		if (tick == DEATH) {
-			Scene.sound(level, eyes, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
+			Scene.sound(level, eyes, BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()), eyes, 30, 0.5, 0.3);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}

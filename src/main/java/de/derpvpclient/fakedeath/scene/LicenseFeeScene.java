@@ -89,7 +89,7 @@ public class LicenseFeeScene extends NpcScene {
 		Vector3f front = new Vector3f(0.0F, 0.0F, -D * 0.55F).rotate(rotation);
 		place(screen, at.add(front.x, front.y, front.z), new Vector3f(W * 0.85F, H * 0.75F, 0.05F), rotation);
 		if (t == HIT) {
-			sound(level, player.position(), SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
+			sound(level, player.position(), BlockSounds.GLASS_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
 			sound(level, player.position(), SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 1.0F, 1.2F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Looks.LIGHT_BLUE_GLASS), player.getEyePosition(), 25, 0.5, 0.2);
 			kill(level, player, SoundEvents.PLAYER_HURT);

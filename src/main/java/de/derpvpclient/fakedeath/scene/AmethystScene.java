@@ -108,7 +108,7 @@ public class AmethystScene extends Scene {
 					particles(level, ParticleTypes.END_ROD, Vec3.atCenterOf(spot), 2, 0.25, 0.02);
 				}
 			}
-			sound(level, player.position(), SoundEvents.AMETHYST_CLUSTER_PLACE, SoundSource.BLOCKS, 2.0F, 0.8F + stage * 0.15F);
+			sound(level, player.position(), BlockSounds.AMETHYST_CLUSTER_PLACE, SoundSource.BLOCKS, 2.0F, 0.8F + stage * 0.15F);
 		}
 
 		if (tick == FEET || tick == HEAD) {
@@ -116,7 +116,7 @@ public class AmethystScene extends Scene {
 			for (int[] side : CLOSE) {
 				placeBlock(level, feet.offset(side[0], tick == FEET ? 0 : 1, side[1]), Blocks.AMETHYST_BLOCK.defaultBlockState());
 			}
-			sound(level, head, SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 2.5F, tick == FEET ? 0.8F : 1.0F);
+			sound(level, head, BlockSounds.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 2.5F, tick == FEET ? 0.8F : 1.0F);
 			particles(level, ParticleTypes.END_ROD, player.position().add(0.0, tick == FEET ? 0.5 : 1.5, 0.0), 30, 0.9, 0.05);
 			hurt(level, player, SoundEvents.PLAYER_HURT, 0.25F);
 			cameraShake(0.12F);
@@ -132,13 +132,13 @@ public class AmethystScene extends Scene {
 		if (tick == LID) {
 			placeBlock(level, feet.above(2), Blocks.AMETHYST_BLOCK.defaultBlockState());
 			placeBlock(level, feet.above(3), Blocks.AMETHYST_CLUSTER.defaultBlockState());
-			sound(level, head, SoundEvents.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 2.5F, 1.2F);
+			sound(level, head, BlockSounds.AMETHYST_BLOCK_PLACE, SoundSource.BLOCKS, 2.5F, 1.2F);
 			hurt(level, player, SoundEvents.PLAYER_HURT, 0.25F);
 			cameraShake(0.12F);
 		}
 
 		if (tick == CRUSH) {
-			sound(level, head, SoundEvents.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 3.0F, 0.6F);
+			sound(level, head, BlockSounds.AMETHYST_CLUSTER_BREAK, SoundSource.BLOCKS, 3.0F, 0.6F);
 			sound(level, head, SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.BLOCKS, 3.0F, 1.6F);
 			particles(level, ParticleTypes.END_ROD, head, 40, 0.4, 0.15);
 			kill(level, player, SoundEvents.PLAYER_HURT);

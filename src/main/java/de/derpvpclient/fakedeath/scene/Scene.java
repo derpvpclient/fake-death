@@ -493,7 +493,7 @@ public abstract class Scene {
 			// Never steeply up or down: from outside the camera would dive under the body or over it, and the body
 			// would fill the whole picture. Something high up is still in the shot above the head.
 			double flat = Math.max(1.0, aside.length());
-			double up = Mth.clamp(delta.y, -0.7 * flat, 0.3 * flat);
+			double up = Math.clamp(delta.y, -0.7 * flat, 0.3 * flat);
 			CameraDirector.turnTowards(player, eyes.add(aside.x, up, aside.z), speed);
 			return;
 		}

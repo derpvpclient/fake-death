@@ -224,7 +224,7 @@ public class TreeScene extends Scene {
 		if (tick < WOBBLE) {
 			// Creaking back and forth, a little more each time, while it sinks into the cut.
 			angle = Mth.sin(tick * 1.4F) * 2.0F * tick / WOBBLE;
-			sink = drop * Mth.clamp((tick - 16) / 6.0F, 0.0F, 1.0F);
+			sink = drop * Math.clamp((tick - 16) / 6.0F, 0.0F, 1.0F);
 		} else if (tick < IMPACT) {
 			float progress = (tick - WOBBLE) / (float) FALL;
 			angle = LYING_ANGLE * progress * progress;
@@ -243,7 +243,7 @@ public class TreeScene extends Scene {
 		}
 
 		if (tick == 5 || tick == 14 || tick == 22 || tick == 29) {
-			sound(level, pivot.add(0, 2, 0), SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 2.0F, 0.45F + random.nextFloat() * 0.1F);
+			sound(level, pivot.add(0, 2, 0), BlockSounds.WOOD_BREAK, SoundSource.BLOCKS, 2.0F, 0.45F + random.nextFloat() * 0.1F);
 		}
 
 		if (tick < WOBBLE && tick % 5 == 2) {
@@ -257,11 +257,11 @@ public class TreeScene extends Scene {
 		}
 		if (tick > WOBBLE && tick < IMPACT && tick % 4 == 0) {
 			// The crown rushes through the air.
-			sound(level, worldCenter(parts.get(logs.size() - 1), rotation, sink), SoundEvents.AZALEA_LEAVES_STEP, SoundSource.BLOCKS, 1.5F, 0.6F + (tick - WOBBLE) * 0.03F);
+			sound(level, worldCenter(parts.get(logs.size() - 1), rotation, sink), BlockSounds.AZALEA_LEAVES_STEP, SoundSource.BLOCKS, 1.5F, 0.6F + (tick - WOBBLE) * 0.03F);
 		}
 
 		if (tick == 8) {
-			sound(level, pivot.add(0, logs.size(), 0), SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 1.5F, 0.7F);
+			sound(level, pivot.add(0, logs.size(), 0), BlockSounds.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 1.5F, 0.7F);
 		}
 
 		if (tick >= 4 && tick < WOBBLE) {
@@ -338,7 +338,7 @@ public class TreeScene extends Scene {
 		Vec3 where = player.position();
 		sound(level, where, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.BLOCKS, 1.6F, 0.6F);
 		sound(level, where, SoundEvents.PLAYER_BIG_FALL, SoundSource.PLAYERS, 1.0F, 0.8F);
-		sound(level, where, SoundEvents.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 2.0F, 0.8F);
+		sound(level, where, BlockSounds.AZALEA_LEAVES_BREAK, SoundSource.BLOCKS, 2.0F, 0.8F);
 
 		for (int i = 0; i < parts.size(); i++) {
 			boolean isLog = i < logs.size();

@@ -181,7 +181,7 @@ public class RevolutionScene extends CastScene {
 				stepTowards(level, player, worker, target, 0.32);
 				face(worker, eyes);
 				if (tick % 5 == i % 5) {
-					sound(level, worker.position(), SoundEvents.GRASS_STEP, SoundSource.NEUTRAL, 1.0F, 0.8F);
+					sound(level, worker.position(), BlockSounds.GRASS_STEP, SoundSource.NEUTRAL, 1.0F, 0.8F);
 				}
 			}
 		}

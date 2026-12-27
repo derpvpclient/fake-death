@@ -89,7 +89,7 @@ public class CreeperScene extends Scene {
 
 		if (tick <= SNEAK && tick % 5 == 0) {
 			particles(level, ParticleTypes.POOF, at.add(0.0, 0.05, 0.0), 2, 0.12, 0.01);
-			sound(level, at, SoundEvents.GRASS_STEP, SoundSource.HOSTILE, 0.5F, 0.8F);
+			sound(level, at, BlockSounds.GRASS_STEP, SoundSource.HOSTILE, 0.5F, 0.8F);
 		}
 
 		if (tick > SNEAK && tick < EXPLODE) {

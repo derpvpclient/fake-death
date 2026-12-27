@@ -73,7 +73,7 @@ public class VolcanoScene extends Scene {
 					replaceBlock(level, pos, Blocks.MAGMA_BLOCK.defaultBlockState());
 				}
 			}
-			sound(level, player.position(), SoundEvents.BASALT_BREAK, SoundSource.BLOCKS, 1.5F, 0.6F);
+			sound(level, player.position(), BlockSounds.BASALT_BREAK, SoundSource.BLOCKS, 1.5F, 0.6F);
 		}
 		if (tick == LAVA) {
 			for (BlockPos pos : ring) {

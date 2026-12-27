@@ -89,7 +89,7 @@ public class DeliveryScene extends Scene {
 		face(courier, player.getEyePosition());
 
 		if (tick < ARRIVE && tick % 5 == 0) {
-			sound(level, pos, SoundEvents.GRASS_STEP, SoundSource.NEUTRAL, 0.8F, 1.2F);
+			sound(level, pos, BlockSounds.GRASS_STEP, SoundSource.NEUTRAL, 0.8F, 1.2F);
 		}
 
 		if (tick < IMPACT) {
@@ -152,7 +152,7 @@ public class DeliveryScene extends Scene {
 				landed = player.position().add(horizontalLook(player).scale(0.8));
 				landed = new Vec3(landed.x, floor(level, landed.x, landed.z, player.getY()) + BOX / 2.0, landed.z);
 				sound(level, player.position(), SoundEvents.ANVIL_LAND, SoundSource.NEUTRAL, 1.2F, 0.8F);
-				sound(level, player.position(), SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
+				sound(level, player.position(), BlockSounds.WOOD_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
 				particles(level, new BlockParticleOption(ParticleTypes.BLOCK, PACKAGE), player.getEyePosition(), 20, 0.4, 0.2);
 				kill(level, player, SoundEvents.PLAYER_HURT);
 			}

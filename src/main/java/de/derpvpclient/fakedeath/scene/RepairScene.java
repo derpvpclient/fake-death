@@ -94,7 +94,7 @@ public class RepairScene extends Scene {
 			hideBlock(level, block);
 			anvil = blockDisplay(level, state.isAir() ? Blocks.ANVIL.defaultBlockState() : state, Vec3.atCenterOf(block), 6.0F);
 			place(anvil, Vec3.atCenterOf(block), 1.0F);
-			sound(level, top, SoundEvents.ANVIL_PLACE, SoundSource.BLOCKS, 1.0F, 0.6F);
+			sound(level, top, BlockSounds.ANVIL_PLACE, SoundSource.BLOCKS, 1.0F, 0.6F);
 			ahead = horizontalLook(player);
 		}
 
@@ -113,7 +113,7 @@ public class RepairScene extends Scene {
 			at = home.add(0.0, Math.abs(Math.sin((tick - WAKE) * 1.1)) * 0.15, 0.0);
 			tilt = (float) Math.sin((tick - WAKE) * 1.6) * 0.18F;
 			if ((tick - WAKE) % 4 == 2) {
-				sound(level, home, SoundEvents.ANVIL_STEP, SoundSource.BLOCKS, 1.5F, 0.8F);
+				sound(level, home, BlockSounds.ANVIL_STEP, SoundSource.BLOCKS, 1.5F, 0.8F);
 			}
 		} else if (tick < ABOVE) {
 			// One big hop, up and over the player's head.
@@ -142,7 +142,7 @@ public class RepairScene extends Scene {
 		}
 
 		if (tick == JUMP) {
-			sound(level, home, SoundEvents.ANVIL_BREAK, SoundSource.BLOCKS, 0.8F, 1.4F);
+			sound(level, home, BlockSounds.ANVIL_BREAK, SoundSource.BLOCKS, 0.8F, 1.4F);
 			particles(level, ParticleTypes.POOF, home.add(0.0, -0.4, 0.0), 10, 0.3, 0.03);
 		}
 

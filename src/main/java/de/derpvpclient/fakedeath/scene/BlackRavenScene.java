@@ -140,7 +140,7 @@ public class BlackRavenScene extends CastScene {
 			Vec3 door = at.subtract(player.position()).scale(0.85);
 			moveCamera(new Vec3(door.x * p, -0.2 * p, door.z * p));
 			if (tick % 6 == 0) {
-				sound(level, player.position(), SoundEvents.GRAVEL_STEP, SoundSource.PLAYERS, 1.0F, 0.7F);
+				sound(level, player.position(), BlockSounds.GRAVEL_STEP, SoundSource.PLAYERS, 1.0F, 0.7F);
 			}
 		}
 		if (tick < GRAB) {

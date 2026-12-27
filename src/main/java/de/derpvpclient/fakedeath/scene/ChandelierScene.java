@@ -93,14 +93,14 @@ public class ChandelierScene extends Scene {
 				level.addParticle(ParticleTypes.FALLING_HONEY, drip.x, drip.y, drip.z, 0.0, 0.0, 0.0);
 			}
 			if (tick % 18 == 0) {
-				sound(level, top, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 1.0F, 0.6F + tick / 200.0F);
+				sound(level, top, BlockSounds.CHAIN_STEP, SoundSource.BLOCKS, 1.0F, 0.6F + tick / 200.0F);
 			}
 			if (tick > 50 && tick % 6 == 0) {
 				particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Looks.CHAIN), top, 2, 0.2, 0.0);
 			}
 		}
 		if (tick == SNAP) {
-			sound(level, top, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
+			sound(level, top, BlockSounds.CHAIN_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
 		}
 		if (tick >= SNAP && tick <= HIT) {
 			// Chain and chandelier come down together.
@@ -113,7 +113,7 @@ public class ChandelierScene extends Scene {
 			turnTowards(player, center, 0.4F);
 		}
 		if (tick == HIT) {
-			sound(level, player.position(), SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
+			sound(level, player.position(), BlockSounds.GLASS_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
 			sound(level, player.position(), SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 0.8F, 1.4F);
 			particles(level, ParticleTypes.FLAME, player.getEyePosition(), 15, 0.4, 0.05);
 			particles(level, ParticleTypes.SMOKE, player.getEyePosition(), 12, 0.5, 0.05);

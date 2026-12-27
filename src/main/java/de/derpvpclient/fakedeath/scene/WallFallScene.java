@@ -124,7 +124,7 @@ public class WallFallScene extends CastScene {
 			if (tick >= HAMMER && tick < TOPPLE && (tick + i * 3) % 9 == 0) {
 				Looks.swing(person);
 				Vec3 hit = spot.add(look.scale(0.8)).add(0.0, 1.2, 0.0);
-				Scene.sound(level, hit, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 1.0F, 0.7F + random.nextFloat() * 0.3F);
+				Scene.sound(level, hit, BlockSounds.STONE_HIT, SoundSource.BLOCKS, 1.0F, 0.7F + random.nextFloat() * 0.3F);
 				particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CONCRETE.lightGray().defaultBlockState()), hit, 6, 0.2, 0.1);
 			}
 		}
@@ -143,7 +143,7 @@ public class WallFallScene extends CastScene {
 
 		// The segment in front of the player cracks and tips over towards them, its paint and its pipe with it.
 		if (tick == TOPPLE - 10) {
-			Scene.sound(level, wall, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
+			Scene.sound(level, wall, BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CONCRETE.lightGray().defaultBlockState()), wall.add(0.0, 0.3, 0.0), 30, 0.6, 0.1);
 		}
 		float tip = tick < TOPPLE ? 0.0F : Math.min(1.0F, (tick - TOPPLE) / (float) FALL);
@@ -151,7 +151,7 @@ public class WallFallScene extends CastScene {
 		placeSegment(FALLING, angle);
 		if (tick == DEATH) {
 			Scene.sound(level, eyes, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 2.0F, 0.5F);
-			Scene.sound(level, eyes, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
+			Scene.sound(level, eyes, BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CONCRETE.lightGray().defaultBlockState()), eyes, 40, 1.0, 0.2);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}

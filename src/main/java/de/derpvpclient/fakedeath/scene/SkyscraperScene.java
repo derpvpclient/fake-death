@@ -97,7 +97,7 @@ public class SkyscraperScene extends CastScene {
 		float y = 0.0F;
 		Quaternionf turn = new Quaternionf().rotateY(yaw);
 		for (int i = 0; i < TIERS.length; i++) {
-			float rise = Mth.clamp((tick - FIRST - i * TIER) / (float) TIER, 0.0F, 1.0F);
+			float rise = Math.clamp((tick - FIRST - i * TIER) / (float) TIER, 0.0F, 1.0F);
 			float[] size = TIERS[i];
 			float height = size[1] * rise;
 			heights[i] = height;
@@ -106,7 +106,7 @@ public class SkyscraperScene extends CastScene {
 			transform(tiers.get(i), new Transformation(new Vector3f(-size[0] / 2, 0.0F, -size[2] / 2).rotate(turn), new Quaternionf(turn), new Vector3f(size[0], height, size[2]), new Quaternionf()));
 			if (rise > 0.0F && rise < 1.0F && tick % 3 == 0) {
 				particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SMOOTH_SANDSTONE.defaultBlockState()), at.add(0.0, height, 0.0), 8, size[0] / 2, 0.1);
-				sound(level, at.add(0.0, height, 0.0), SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 2.0F, 0.6F + random.nextFloat() * 0.3F);
+				sound(level, at.add(0.0, height, 0.0), BlockSounds.STONE_PLACE, SoundSource.BLOCKS, 2.0F, 0.6F + random.nextFloat() * 0.3F);
 			}
 			// Each tier stands on the one below as it is right now, so nothing floats while the lower ones still grow.
 			y += height;
@@ -145,12 +145,12 @@ public class SkyscraperScene extends CastScene {
 			starAt = top.add(wobble, 0.0, 0.0);
 			spin = wobble;
 			if (tick >= WOBBLE && tick % 8 == 0) {
-				sound(level, top, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 3.0F, 0.5F);
+				sound(level, top, BlockSounds.CHAIN_STEP, SoundSource.BLOCKS, 3.0F, 0.5F);
 			}
 		}
 		if (tick == BREAK) {
-			sound(level, top, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 4.0F, 0.5F);
-			sound(level, top, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 3.0F, 0.6F);
+			sound(level, top, BlockSounds.CHAIN_BREAK, SoundSource.BLOCKS, 4.0F, 0.5F);
+			sound(level, top, BlockSounds.GLASS_BREAK, SoundSource.BLOCKS, 3.0F, 0.6F);
 			for (RemotePlayer worker : workers) {
 				pose(worker, null);
 			}
@@ -173,7 +173,7 @@ public class SkyscraperScene extends CastScene {
 		if (tick == HIT) {
 			flash = 6;
 			sound(level, eyes, SoundEvents.ANVIL_LAND, SoundSource.BLOCKS, 2.0F, 0.5F);
-			sound(level, eyes, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 2.0F, 0.8F);
+			sound(level, eyes, BlockSounds.GLASS_BREAK, SoundSource.BLOCKS, 2.0F, 0.8F);
 			cameraShake(0.4F);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}

@@ -91,7 +91,7 @@ public class BombPrankScene extends NpcScene {
 			bomb = blockDisplay(level, Blocks.COAL_BLOCK.defaultBlockState(), bombAt, 1.0F);
 			bombRound = blockDisplay(level, Blocks.COAL_BLOCK.defaultBlockState(), bombAt, 1.0F);
 			fuse = blockDisplay(level, Blocks.OAK_PLANKS.defaultBlockState(), bombAt, 1.0F);
-			sound(level, bombAt, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.0F, 1.2F);
+			sound(level, bombAt, BlockSounds.STONE_PLACE, SoundSource.BLOCKS, 1.0F, 1.2F);
 		}
 		if (bomb != null && !gone) {
 			placeBomb(tick);

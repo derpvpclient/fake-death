@@ -63,7 +63,7 @@ public class DoppelgangerScene extends Scene {
 		now = tick;
 		// Its own footsteps, always a little behind.
 		if (tick < APPEAR && tick % 11 == 0) {
-			sound(level, player.position().add(horizontalLook(player).scale(-3.0)), SoundEvents.STONE_STEP, SoundSource.PLAYERS, 0.5F, 0.9F);
+			sound(level, player.position().add(horizontalLook(player).scale(-3.0)), BlockSounds.STONE_STEP, SoundSource.PLAYERS, 0.5F, 0.9F);
 		}
 
 		if (tick == WARNING) {

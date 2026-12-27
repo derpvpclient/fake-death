@@ -59,7 +59,7 @@ public class MoonScene extends Scene {
 	@Override
 	public int skyTint() {
 		// The air burns: the sky goes red while it comes in.
-		float share = Mth.clamp((now / (float) FALL - 0.2F) / 0.6F, 0.0F, 1.0F);
+		float share = Math.clamp((now / (float) FALL - 0.2F) / 0.6F, 0.0F, 1.0F);
 		return share > 0.0F ? (int) (share * 190.0F) << 24 | 0xD23A14 : 0;
 	}
 
@@ -208,7 +208,7 @@ public class MoonScene extends Scene {
 			hideBlock(level, top);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, state), from.add(0.0, 0.5, 0.0), 8, 0.4, 0.1);
 			if (lifted.size() % 4 == 0) {
-				sound(level, from, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 1.0F, 0.5F + random.nextFloat() * 0.3F);
+				sound(level, from, BlockSounds.GRAVEL_BREAK, SoundSource.BLOCKS, 1.0F, 0.5F + random.nextFloat() * 0.3F);
 			}
 			Vector3f axis = new Vector3f(random.nextFloat() - 0.5F, random.nextFloat() - 0.5F, random.nextFloat() - 0.5F).normalize();
 			lifted.add(new Lifted(display, from, tick, axis, 0.03F + random.nextFloat() * 0.06F));

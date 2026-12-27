@@ -119,12 +119,12 @@ public class TaxAuditScene extends Scene {
 		}
 
 		if (tick == QUESTIONS) {
-			sound(level, villager.position(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 1.0F);
+			sound(level, villager.position(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.NEUTRAL, 1.0F, 1.0F);
 			say(minecraft, NAME, Component.translatable("fakedeath.tax.questions"));
 		}
 
 		if (tick == FINDING - 10 || tick == FINDING - 4) {
-			sound(level, villager.position(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 0.9F + random.nextFloat() * 0.2F);
+			sound(level, villager.position(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.NEUTRAL, 1.0F, 0.9F + random.nextFloat() * 0.2F);
 		}
 
 		if (tick == FINDING) {

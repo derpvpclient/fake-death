@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.client.player.RemotePlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.goat.Goat;
@@ -129,7 +128,7 @@ public class TornadoScene extends Scene {
 			float lift = Math.min(1.0F, (tick - ARRIVE) / (float) LIFT);
 			float fall = tick < ARRIVE + LIFT + 20 ? 0.0F : Math.min(1.0F, (tick - ARRIVE - LIFT - 20) / (float) DROP);
 			Vec3 eyes = player.getEyePosition().add(0.0, HEIGHT * lift * (1.0F - fall * fall), 0.0);
-			float blend = Mth.clamp((tick - ARRIVE) / 15.0F, 0.0F, 1.0F);
+			float blend = Math.clamp((tick - ARRIVE) / 15.0F, 0.0F, 1.0F);
 			blend = blend * blend * (3.0F - 2.0F * blend);
 			goatAt = goatAt.lerp(orbit(eyes, 3.2, angle + 1.25, -1.6), blend);
 			famousAt = famousAt.lerp(orbit(eyes, 4.6, angle + 2.0, -1.4), blend);

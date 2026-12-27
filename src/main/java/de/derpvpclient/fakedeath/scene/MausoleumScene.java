@@ -180,7 +180,7 @@ public class MausoleumScene extends CastScene {
 			sound(level, coffin, SoundEvents.WARDEN_HEARTBEAT, SoundSource.HOSTILE, 1.4F, 0.6F);
 		}
 		if (tick == CRACK || tick == CRACK + 12) {
-			sound(level, coffin, SoundEvents.GLASS_HIT, SoundSource.BLOCKS, 1.5F, 0.6F);
+			sound(level, coffin, BlockSounds.GLASS_HIT, SoundSource.BLOCKS, 1.5F, 0.6F);
 			level.destroyBlockProgress(-7_350_000, bed, tick == CRACK ? 4 : 8);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), coffin.add(0.0, 1.1, 0.0), 8, 0.4, 0.05);
 			for (RemotePlayer guard : guards) {
@@ -196,7 +196,7 @@ public class MausoleumScene extends CastScene {
 				despawn(level, pane);
 			}
 			glass.clear();
-			sound(level, coffin, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
+			sound(level, coffin, BlockSounds.GLASS_BREAK, SoundSource.BLOCKS, 2.0F, 0.6F);
 			sound(level, coffin, SoundEvents.ZOMBIE_AMBIENT, SoundSource.HOSTILE, 1.5F, 0.5F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.GLASS.defaultBlockState()), coffin.add(0.0, 0.9, 0.0), 50, 0.9, 0.35);
 		}

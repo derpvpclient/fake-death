@@ -64,7 +64,7 @@ public class BuildingOfficeScene extends NpcScene {
 			Looks.swing(npc);
 			stamp = itemDisplay(level, Looks.prop(Items.PAPER, "rubber_stamp"), npc.getEyePosition());
 			((de.derpvpclient.fakedeath.mixin.DisplayAccessor) stamp).fakedeath$setBillboard(net.minecraft.world.entity.Display.BillboardConstraints.CENTER);
-			sound(level, npc.position(), SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 0.8F);
+			sound(level, npc.position(), SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.NEUTRAL, 1.0F, 0.8F);
 		}
 		if (stamp != null) {
 			Vec3 ground = player.position().subtract(towardPlayer(player).scale(0.9)).add(0.0, 0.5, 0.0);
@@ -92,7 +92,7 @@ public class BuildingOfficeScene extends NpcScene {
 		if (t == 0) {
 			BlockState ground = level.getBlockState(below);
 			Looks.swing(npc);
-			sound(level, player.position(), SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
+			sound(level, player.position(), BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 1.5F, 0.8F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, ground.isAir() ? Blocks.DIRT.defaultBlockState() : ground), player.position(), 30, 0.5, 0.2);
 			openShaft(level, player, DEPTH);
 		}

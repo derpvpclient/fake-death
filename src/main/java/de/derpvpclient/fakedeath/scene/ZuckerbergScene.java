@@ -11,7 +11,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Display;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -145,7 +144,7 @@ public class ZuckerbergScene extends CastScene {
 
 		// The world breaks into flat coloured polygons and falls away, the player with it.
 		if (tick == BREAK) {
-			Scene.sound(level, eyes, SoundEvents.GLASS_BREAK, SoundSource.NEUTRAL, 2.0F, 0.5F);
+			Scene.sound(level, eyes, BlockSounds.GLASS_BREAK, SoundSource.NEUTRAL, 2.0F, 0.5F);
 			Scene.sound(level, eyes, Band.BIT, SoundSource.RECORDS, 1.5F, 0.5F);
 			BlockState[] colors = {Blocks.CONCRETE.purple().defaultBlockState(), Blocks.CONCRETE.magenta().defaultBlockState(),
 				Blocks.CONCRETE.cyan().defaultBlockState(), Blocks.CONCRETE.blue().defaultBlockState(), Blocks.CONCRETE.lightBlue().defaultBlockState()};

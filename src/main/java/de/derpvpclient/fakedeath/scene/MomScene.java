@@ -101,7 +101,7 @@ public class MomScene extends Scene {
 			// Up the stairs, closer with every step.
 			float closer = (tick - STEPS) / (float) (DOOR - STEPS);
 			Vec3 step = player.position().add(behind.subtract(player.position()).scale(4.0 - closer * 2.5));
-			sound(level, step, SoundEvents.WOOD_STEP, SoundSource.NEUTRAL, 1.0F + closer, 0.9F);
+			sound(level, step, BlockSounds.WOOD_STEP, SoundSource.NEUTRAL, 1.0F + closer, 0.9F);
 		}
 
 		if (tick == DOOR) {
@@ -230,7 +230,7 @@ public class MomScene extends Scene {
 
 	private static SoundEvent impactSound(ItemStack stack) {
 		if (stack.getItem() instanceof BlockItem block) {
-			return block.getBlock().defaultBlockState().getSoundType().getBreakSound();
+			return BlockSounds.breaking(net.minecraft.client.Minecraft.getInstance().level, block.getBlock());
 		}
 		if (stack.is(Items.LEATHER_BOOTS)) {
 			return SoundEvents.ARMOR_EQUIP_LEATHER.value();

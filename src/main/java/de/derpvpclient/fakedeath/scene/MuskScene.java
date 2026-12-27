@@ -118,7 +118,7 @@ public class MuskScene extends CastScene {
 			particles(level, ParticleTypes.LARGE_SMOKE, pad.add(0.0, 0.5, 0.0), 10, 3.0, 0.1);
 			if (tick % 8 == 0) {
 				Scene.sound(level, pad.add(0.0, height, 0.0), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.HOSTILE, 4.0F, 0.3F);
-				Scene.sound(level, eyes, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 1.5F, 0.4F);
+				Scene.sound(level, eyes, SoundEvents.BLAZE_SHOOT.value(), SoundSource.HOSTILE, 1.5F, 0.4F);
 			}
 			cameraShake(0.06F);
 		}

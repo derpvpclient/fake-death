@@ -183,7 +183,7 @@ public class ChestScene extends Scene {
 			sound(level, at, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 0.6F, 0.8F + random.nextFloat() * 0.4F);
 		}
 		if (age == FALL) {
-			sound(level, drop.land(), SoundEvents.WOOD_BREAK, SoundSource.BLOCKS, 1.6F, 0.6F);
+			sound(level, drop.land(), BlockSounds.WOOD_BREAK, SoundSource.BLOCKS, 1.6F, 0.6F);
 			sound(level, drop.land(), SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 1.4F, 0.6F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.OAK_PLANKS.defaultBlockState()), drop.land(), drop.big() ? 50 : 18, 0.6, 0.2);
 			cameraShake(drop.onPlayer() ? 0.35F : 0.12F);

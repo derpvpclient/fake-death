@@ -128,7 +128,7 @@ public class GagarinScene extends CastScene {
 			}
 			cameraShake(Math.min(0.35F, 0.05F + (tick - IGNITE) * 0.006F));
 			if (tick % 6 == 0) {
-				sound(level, base, SoundEvents.BLAZE_SHOOT, SoundSource.HOSTILE, 3.0F, 0.4F);
+				sound(level, base, SoundEvents.BLAZE_SHOOT.value(), SoundSource.HOSTILE, 3.0F, 0.4F);
 				sound(level, base, SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.0F, 0.3F);
 			}
 		}

@@ -133,7 +133,7 @@ public class RobotVacuumScene extends Scene {
 	private void gather(ClientLevel level, LocalPlayer player, int tick) {
 		for (int i = 0; i < UNITS; i++) {
 			// Each one a little later, and not in a straight line: real robot vacuums never drive straight.
-			float p = Mth.clamp((tick - i * 3) / (float) (ARRIVE - 30), 0.0F, 1.0F);
+			float p = Math.clamp((tick - i * 3) / (float) (ARRIVE - 30), 0.0F, 1.0F);
 			float eased = p * p * (3.0F - 2.0F * p);
 			Vec3 line = from[i].lerp(spot[i], eased);
 			Vec3 across = spot[i].subtract(from[i]).normalize().yRot(Mth.HALF_PI);

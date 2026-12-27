@@ -135,10 +135,10 @@ public class LeonardoScene extends CastScene {
 		if (tick == FALTER) {
 			pose(leonardo, null);
 			speak(level, leonardo, "fakedeath.leonardo.weight", ITALY, 40);
-			Scene.sound(level, at, SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 1.0F, 1.2F);
+			Scene.sound(level, at, BlockSounds.WOOD_BREAK, SoundSource.NEUTRAL, 1.0F, 1.2F);
 		}
 		if (tick == DEATH) {
-			Scene.sound(level, eyes, SoundEvents.WOOD_BREAK, SoundSource.NEUTRAL, 2.0F, 0.6F);
+			Scene.sound(level, eyes, BlockSounds.WOOD_BREAK, SoundSource.NEUTRAL, 2.0F, 0.6F);
 			Scene.sound(level, eyes, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.NEUTRAL, 1.5F, 0.8F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SPRUCE_PLANKS.defaultBlockState()), eyes, 40, 1.0, 0.3);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.WOOL.white().defaultBlockState()), eyes, 30, 1.0, 0.3);

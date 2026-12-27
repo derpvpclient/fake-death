@@ -47,7 +47,7 @@ public class EarthquakeScene extends Scene {
 			cameraShake(0.05F + tick / (float) OPEN * 0.3F);
 			if (tick % 12 == 0) {
 				sound(level, player.position(), Looks.CAVE, SoundSource.AMBIENT, 1.5F, 0.4F);
-				sound(level, player.position(), SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.0F, 0.4F);
+				sound(level, player.position(), BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 1.0F, 0.4F);
 			}
 			BlockState ground = level.getBlockState(player.blockPosition().below());
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, ground.isAir() ? Blocks.DIRT.defaultBlockState() : ground), player.position(), 3, 3.0, 0.1);
@@ -72,7 +72,7 @@ public class EarthquakeScene extends Scene {
 					}
 				}
 			}
-			sound(level, Vec3.atCenterOf(column), SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 1.5F, 0.6F);
+			sound(level, Vec3.atCenterOf(column), BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 1.5F, 0.6F);
 			particles(level, ParticleTypes.CAMPFIRE_COSY_SMOKE, Vec3.atCenterOf(column).add(0.0, 1.0, 0.0), 2, 0.3, 0.02);
 		}
 		if (tick < OPEN) {
@@ -81,7 +81,7 @@ public class EarthquakeScene extends Scene {
 		if (tick == OPEN) {
 			cameraShake(0.0F);
 			openShaft(level, player, DEPTH);
-			sound(level, player.position(), SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
+			sound(level, player.position(), BlockSounds.GRAVEL_BREAK, SoundSource.BLOCKS, 2.0F, 0.5F);
 		}
 		if (tick > OPEN && tick <= DEATH) {
 			float p = (tick - OPEN) / (float) (DEATH - OPEN);

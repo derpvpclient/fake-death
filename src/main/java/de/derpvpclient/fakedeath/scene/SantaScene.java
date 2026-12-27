@@ -119,7 +119,7 @@ public class SantaScene extends NpcScene {
 			for (int i = 0; i < 7; i++) {
 				writing.add(blockDisplay(level, Looks.GRAY_CONCRETE, hands, 4.0F));
 			}
-			sound(level, hands, SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.5F, 0.8F);
+			sound(level, hands, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.NEUTRAL, 1.5F, 0.8F);
 		}
 		if (list != null) {
 			// The list hangs from his hand beside him, rolls out down to the ground, line after line of names.
@@ -133,7 +133,7 @@ public class SantaScene extends NpcScene {
 					shown ? new Vector3f(0.4F - (i % 3) * 0.08F, 0.035F, 0.01F) : new Vector3f(0.0F), facing);
 			}
 			if (t % 8 == 0 && t < UNROLL) {
-				sound(level, hands, SoundEvents.BOOK_PAGE_TURN, SoundSource.NEUTRAL, 1.0F, 1.0F + random.nextFloat() * 0.3F);
+				sound(level, hands, SoundEvents.BOOK_PAGE_TURN.value(), SoundSource.NEUTRAL, 1.0F, 1.0F + random.nextFloat() * 0.3F);
 			}
 		}
 		if (t == HMM) {
@@ -182,8 +182,8 @@ public class SantaScene extends NpcScene {
 				despawn(level, ribbonX);
 				despawn(level, ribbonZ);
 				box = null;
-				sound(level, target, SoundEvents.WOOL_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
-				sound(level, target, SoundEvents.STONE_BREAK, SoundSource.NEUTRAL, 1.5F, 0.9F);
+				sound(level, target, BlockSounds.WOOL_BREAK, SoundSource.NEUTRAL, 1.5F, 0.8F);
+				sound(level, target, BlockSounds.STONE_BREAK, SoundSource.NEUTRAL, 1.5F, 0.9F);
 				particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.COAL_BLOCK.defaultBlockState()), target, 25, 0.4, 0.2);
 				for (int c = 0; c < 6; c++) {
 					Display.ItemDisplay piece = itemDisplay(level, new ItemStack(Items.COAL), target);

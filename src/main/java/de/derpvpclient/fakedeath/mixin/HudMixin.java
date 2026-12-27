@@ -2,7 +2,6 @@ package de.derpvpclient.fakedeath.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import de.derpvpclient.fakedeath.FakeDeath;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
 import org.spongepowered.asm.mixin.Mixin;
@@ -14,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class HudMixin {
 	// Some scenes cover the world in a color, drawn first so hearts and hotbar stay on top of it.
 	@Inject(method = "extractRenderState", at = @At("HEAD"))
-	private void fakedeath$tint(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+	private void fakedeath$tint(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		int tint = FakeDeath.screenTint();
 
 		if ((tint >>> 24) != 0) {

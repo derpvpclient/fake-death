@@ -113,7 +113,7 @@ public class BismarckScene extends CastScene {
 			Display.BlockDisplay block = blockDisplay(level, iron, to.add(0.0, 16.0, 0.0), 40.0F);
 			Looks.farView(block);
 			drops.add(new Drop(block, to, tick, size, last));
-			Scene.sound(level, to.add(0.0, 10.0, 0.0), SoundEvents.ANVIL_PLACE, SoundSource.HOSTILE, 0.6F, 0.5F);
+			Scene.sound(level, to.add(0.0, 10.0, 0.0), BlockSounds.ANVIL_PLACE, SoundSource.HOSTILE, 0.6F, 0.5F);
 			dropped++;
 		}
 		for (Iterator<Drop> it = drops.iterator(); it.hasNext();) {

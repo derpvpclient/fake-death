@@ -147,7 +147,7 @@ public class HazardScene extends Scene {
 				turnTowards(player, shiver, 0.25F);
 			}
 			if (tick % 30 == 10) {
-				sound(level, player.position(), SoundEvents.POWDER_SNOW_STEP, SoundSource.BLOCKS, 1.2F, 0.7F);
+				sound(level, player.position(), BlockSounds.POWDER_SNOW_STEP, SoundSource.BLOCKS, 1.2F, 0.7F);
 			}
 		}
 
@@ -159,7 +159,7 @@ public class HazardScene extends Scene {
 		if (tick > 0 && tick % every == 0) {
 			if (extra == Extra.FREEZE) {
 				particles(level, ParticleTypes.SNOWFLAKE, player.getEyePosition(), 25, 0.5, 0.15);
-				sound(level, player.position(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 0.8F, 1.6F);
+				sound(level, player.position(), BlockSounds.GLASS_BREAK, SoundSource.PLAYERS, 0.8F, 1.6F);
 			}
 			// Every hit takes a fifth of the hearts, the last one kills.
 			hit(level, player, hurtSound, extra == Extra.HUNGER ? 0.3F : 0.19F, tick + every >= length());

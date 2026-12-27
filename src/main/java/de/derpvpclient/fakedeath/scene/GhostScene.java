@@ -161,7 +161,7 @@ public class GhostScene extends Scene {
 
 	/** Each ghost circles at its own speed and height, closer to the player the longer it goes. */
 	private static Vec3 orbit(Vec3 head, int index, int tick) {
-		float closer = Mth.clamp((tick - APPEAR[0]) / 160.0F, 0.0F, 1.0F);
+		float closer = Math.clamp((tick - APPEAR[0]) / 160.0F, 0.0F, 1.0F);
 		double radius = Mth.lerp(closer, 5.0F, 2.2F);
 		float angle = index * Mth.TWO_PI / APPEAR.length + tick * (index % 2 == 0 ? 0.07F : -0.06F);
 		return head.add(Mth.cos(angle) * radius, 0.3 + Mth.sin(tick * 0.12F + index) * 0.6, Mth.sin(angle) * radius);

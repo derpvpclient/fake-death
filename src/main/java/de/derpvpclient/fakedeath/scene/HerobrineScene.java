@@ -110,7 +110,7 @@ public class HerobrineScene extends Scene {
 		if (tick == GLIMPSE) {
 			// For a blink he stands much closer, then he is gone again.
 			show(level, groundSpot(level, player, 7.0, -35.0), player);
-			sound(level, player.position(), SoundEvents.GRASS_STEP, SoundSource.HOSTILE, 1.0F, 0.6F);
+			sound(level, player.position(), BlockSounds.GRASS_STEP, SoundSource.HOSTILE, 1.0F, 0.6F);
 		}
 		if (tick == GLIMPSE_END) {
 			hide(level);

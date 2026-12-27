@@ -69,7 +69,7 @@ public class MonumentScene extends CastScene {
 		for (int i = 0; i < HEAVES.length; i++) {
 			if (tick == HEAVES[i]) {
 				speak(level, pullers.get(i % pullers.size()), i == 2 ? "fakedeath.denkmal.ho" : "fakedeath.denkmal.heave", WORKERS, 25);
-				sound(level, pivot.add(0.0, 5.0, 0.0), SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 2.0F, 0.5F);
+				sound(level, pivot.add(0.0, 5.0, 0.0), BlockSounds.CHAIN_STEP, SoundSource.BLOCKS, 2.0F, 0.5F);
 			}
 		}
 		if (tick < CRACK) {
@@ -77,14 +77,14 @@ public class MonumentScene extends CastScene {
 			float strength = tick / (float) CRACK;
 			angle = Math.max(0.0F, Mth.sin(tick * 0.2F)) * 5.0F * strength;
 			if (tick % 15 == 0) {
-				sound(level, pivot, SoundEvents.STONE_HIT, SoundSource.BLOCKS, 1.5F, 0.5F);
+				sound(level, pivot, BlockSounds.STONE_HIT, SoundSource.BLOCKS, 1.5F, 0.5F);
 			}
 		} else {
 			float p = Math.min(1.0F, (tick - CRACK) / (float) FALL);
 			angle = 5.0F + 83.0F * p * p;
 		}
 		if (tick == CRACK) {
-			sound(level, pivot, SoundEvents.STONE_BREAK, SoundSource.BLOCKS, 2.5F, 0.4F);
+			sound(level, pivot, BlockSounds.STONE_BREAK, SoundSource.BLOCKS, 2.5F, 0.4F);
 			sound(level, pivot, SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR, SoundSource.BLOCKS, 1.5F, 0.5F);
 			particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.STONE.defaultBlockState()), pivot, 30, 0.8, 0.2);
 		}

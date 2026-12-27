@@ -121,7 +121,7 @@ public abstract class NpcScene extends Scene {
 			Vec3 pos = start.lerp(approach, tick / (double) ARRIVE);
 			walk(npc, new Vec3(pos.x, floor(level, pos.x, pos.z, player.getY()), pos.z));
 			if (tick % 6 == 0) {
-				sound(level, pos, SoundEvents.GRASS_STEP, SoundSource.NEUTRAL, 0.7F, 1.1F);
+				sound(level, pos, BlockSounds.GRASS_STEP, SoundSource.NEUTRAL, 0.7F, 1.1F);
 			}
 		}
 

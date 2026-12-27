@@ -77,16 +77,16 @@ public class AnvilScene extends Scene {
 
 		if (tick == 0 || tick == 14 || tick == 28) {
 			// High above something heavy hangs on a chain, and the chain creaks.
-			sound(level, above, SoundEvents.CHAIN_STEP, SoundSource.BLOCKS, 4.0F, 0.5F);
+			sound(level, above, BlockSounds.CHAIN_STEP, SoundSource.BLOCKS, 4.0F, 0.5F);
 		}
 
 		if (tick == 38) {
-			sound(level, above, SoundEvents.CHAIN_HIT, SoundSource.BLOCKS, 4.0F, 0.6F);
+			sound(level, above, BlockSounds.CHAIN_HIT, SoundSource.BLOCKS, 4.0F, 0.6F);
 		}
 
 		if (tick == DROP) {
 			// The chain snaps.
-			sound(level, above, SoundEvents.CHAIN_BREAK, SoundSource.BLOCKS, 4.0F, 0.7F);
+			sound(level, above, BlockSounds.CHAIN_BREAK, SoundSource.BLOCKS, 4.0F, 0.7F);
 		}
 
 		if (anvil != null && impact < 0) {

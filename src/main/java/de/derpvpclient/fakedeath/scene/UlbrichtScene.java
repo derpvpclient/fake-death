@@ -135,7 +135,7 @@ public class UlbrichtScene extends CastScene {
 			for (int i = 0; i < SLABS; i++) {
 				wire.add(blockDisplay(level, Blocks.IRON_BARS.defaultBlockState(), center, 6.0F));
 			}
-			sound(level, center, SoundEvents.CHAIN_PLACE, SoundSource.BLOCKS, 1.5F, 0.7F);
+			sound(level, center, BlockSounds.CHAIN_PLACE, SoundSource.BLOCKS, 1.5F, 0.7F);
 		}
 		for (int i = 0; i < wire.size(); i++) {
 			float angle = facing + i * Mth.TWO_PI / SLABS;
@@ -159,7 +159,7 @@ public class UlbrichtScene extends CastScene {
 			cameraShake(0.15F);
 		}
 		if (tick == DEATH) {
-			sound(level, center, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 2.0F, 0.5F);
+			sound(level, center, BlockSounds.STONE_PLACE, SoundSource.BLOCKS, 2.0F, 0.5F);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}
 	}
@@ -230,7 +230,7 @@ public class UlbrichtScene extends CastScene {
 		float around = facing + (index % 2 == 0 ? step : -step) * Mth.TWO_PI / SLABS;
 		slabs.add(new Slab(slab, around, tick));
 		Vec3 at = center.add(Mth.sin(around) * RADIUS, 0.0, Mth.cos(around) * RADIUS);
-		sound(level, at, SoundEvents.STONE_PLACE, SoundSource.BLOCKS, 1.5F, 0.6F);
+		sound(level, at, BlockSounds.STONE_PLACE, SoundSource.BLOCKS, 1.5F, 0.6F);
 		sound(level, at, SoundEvents.PISTON_EXTEND, SoundSource.BLOCKS, 0.8F, 0.6F);
 		particles(level, new BlockParticleOption(ParticleTypes.BLOCK, Blocks.CONCRETE.lightGray().defaultBlockState()), at.add(0.0, 0.2, 0.0), 12, 0.5, 0.1);
 	}

@@ -1,6 +1,6 @@
 # Fake Death
 
-A convincing fake death for Minecraft 26.3 (Fabric): a short scene that fits the moment, the real death screen and a real death message in chat. But you are still alive.
+A convincing fake death for Minecraft 26.4 (Fabric): a short scene that fits the moment, the real death screen and a real death message in chat. But you are still alive.
 
 Everything happens on your client only. The server notices nothing, other players see nothing, and no operator permissions are needed.
 

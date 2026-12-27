@@ -114,7 +114,7 @@ public class NavScene extends Scene {
 				feet = new Vec3(next.x, floor(level, next.x, next.z, feet.y), next.z);
 			}
 			if (tick % 6 == 0) {
-				sound(level, feet, SoundEvents.STONE_STEP, SoundSource.PLAYERS, 0.5F, 1.0F);
+				sound(level, feet, BlockSounds.STONE_STEP, SoundSource.PLAYERS, 0.5F, 1.0F);
 			}
 		}
 		if (wall != null && feet.distanceTo(new Vec3(wall.x, feet.y, wall.z)) < 0.75) {
@@ -132,7 +132,7 @@ public class NavScene extends Scene {
 		bonks++;
 		lastBonk = tick;
 		Vec3 face = feet.add(dir.scale(0.6)).add(0.0, EYES, 0.0);
-		sound(level, face, SoundEvents.STONE_HIT, SoundSource.PLAYERS, 1.5F, 0.6F);
+		sound(level, face, BlockSounds.STONE_HIT, SoundSource.PLAYERS, 1.5F, 0.6F);
 		sound(level, face, SoundEvents.PLAYER_ATTACK_KNOCKBACK, SoundSource.PLAYERS, 1.0F, 0.6F);
 		particles(level, ParticleTypes.CRIT, face, 20, 0.3, 0.2);
 		// Bounced back a step, a little dizzy.

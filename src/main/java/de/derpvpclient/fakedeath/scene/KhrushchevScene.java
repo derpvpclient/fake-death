@@ -122,7 +122,7 @@ public class KhrushchevScene extends CastScene {
 			BlockPos spot = dirt.get(filled++);
 			BlockState state = filled > dirt.size() - 9 ? Blocks.COARSE_DIRT.defaultBlockState() : Blocks.DIRT.defaultBlockState();
 			if (placeBlock(level, spot, state)) {
-				sound(level, Vec3.atCenterOf(spot), SoundEvents.GRAVEL_PLACE, SoundSource.BLOCKS, 1.2F, 0.8F + random.nextFloat() * 0.3F);
+				sound(level, Vec3.atCenterOf(spot), BlockSounds.GRAVEL_PLACE, SoundSource.BLOCKS, 1.2F, 0.8F + random.nextFloat() * 0.3F);
 				particles(level, new BlockParticleOption(ParticleTypes.BLOCK, state), Vec3.atCenterOf(spot).add(0.0, 0.6, 0.0), 10, 0.4, 0.1);
 			}
 			// Dirt over the head: a little darker with every shovel, as the last ones close the top.
@@ -142,7 +142,7 @@ public class KhrushchevScene extends CastScene {
 			turnTowards(player, eyes.add(horizontalLook(player).scale(3.0)).add(0.0, filled > 24 ? 3.0 : -0.4, 0.0), 0.06F);
 		}
 		if (tick == death) {
-			sound(level, eyes, SoundEvents.GRAVEL_BREAK, SoundSource.BLOCKS, 1.5F, 0.5F);
+			sound(level, eyes, BlockSounds.GRAVEL_BREAK, SoundSource.BLOCKS, 1.5F, 0.5F);
 			kill(level, player, SoundEvents.PLAYER_HURT);
 		}
 	}
